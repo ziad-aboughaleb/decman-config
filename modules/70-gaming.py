@@ -11,4 +11,7 @@ PACKAGES = [
   # launchers
   "lutris",
   "steam",
+  "epic-games-launcher-bin",
+  # fps overlay
+  "mangohud",
 ]

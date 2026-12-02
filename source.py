@@ -130,6 +130,12 @@ def main() -> None:
   def prompt_yes(message: str) -> bool:
     return input(f"{message} ").strip().lower() == "y"
 
+  def ensure_user_dir(path: pathlib.Path) -> None:
+    missing = [p for p in (path, *path.parents) if not p.exists()]
+    path.mkdir(parents=True, exist_ok=True)
+    for created in reversed(missing):
+      shutil.chown(created, user=USER, group=USER)
+
   @dataclasses.dataclass
   class State:
     upgrade: bool = dataclasses.field(init=False)
@@ -190,23 +196,29 @@ def main() -> None:
 
       rel = path.relative_to(root)
       if symlink:
-        decman.symlinks[f"{prefix}/{rel.as_posix()}"] = str(path)
-        continue
-
-      if match := MODE_PREFIX.match(rel.name):
+        dst_rel = rel.as_posix()
+        mode = None
+      elif match := MODE_PREFIX.match(rel.name):
         dst_rel = rel.with_name(match.group(2)).as_posix()
         mode = int(match.group(1), 8)
       else:
         dst_rel = rel.as_posix()
         mode = 0o755 if os.access(path, os.X_OK) else 0o644
 
-      decman.files[f"{prefix}/{dst_rel}"] = decman.File(
-        source_file=str(path),
-        owner=owner,
-        group=owner,
-        permissions=mode,
-        bin_file=path.suffix.lower() in BINARY_EXTS,
-      )
+      dst = pathlib.Path(f"{prefix}/{dst_rel}")
+      if owner != "root" and not STATE.dry_run:
+        ensure_user_dir(dst.parent)
+
+      if symlink:
+        decman.symlinks[str(dst)] = str(path)
+      else:
+        decman.files[str(dst)] = decman.File(
+          source_file=str(path),
+          owner=owner,
+          group=owner,
+          permissions=mode,
+          bin_file=path.suffix.lower() in BINARY_EXTS,
+        )
 
   # --- Audits & Cleanup -------------------------------------------------------
 
@@ -312,12 +324,6 @@ def main() -> None:
         print("\n".join(_style_diff_line(line) for line in diff))
         if prompt_yes(f"  {c('Pull live changes into repo? [y/N]', 'bold')}"):
           repo.write_text("".join(live_lines))
-
-  def ensure_user_dir(path: pathlib.Path) -> None:
-    missing = [p for p in (path, *path.parents) if not p.exists()]
-    path.mkdir(parents=True, exist_ok=True)
-    for created in reversed(missing):
-      shutil.chown(created, user=USER, group=USER)
 
   def move_to_trash(src: pathlib.Path, stamp: str) -> None:
     files_dir, info_dir = TRASH_DIR / "files", TRASH_DIR / "info"

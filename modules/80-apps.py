@@ -5,6 +5,7 @@ PACKAGES = [
   "baobab",
   "bleachbit",
   "gnome-disk-utility",
+  "aur:motrix-bin",
   "localsend",
   "loupe",
   "papers",

@@ -1,26 +1,103 @@
 modelRoles:
-  smol: auto-model-router/auto
-  slow: auto-model-router/auto
-  plan: auto-model-router/auto
-  default: auto-model-router/auto
+  default: freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:xhigh
+  advisor: freeflow/deepseek-v4.1-flash-free:high
+  plan: freeflow/deepseek-v4.1-flash-free:max
+  slow: github-copilot/auto
+  smol: freeflow/ovh-free/Qwen3.8-27B:medium
+  vision: freeflow/nemotron-3.5-super-vl-free
+  commit: "@smol"
+  task: "@smol"
+  tiny: "@smol"
+
+defaultThinkingLevel: max
+hideThinkingBlock: true
+
+advisor:
+  enabled: true
+
+secrets:
+  enabled: true
+
 retry:
-  maxRetries: 2
-  baseDelayMs: 500
-  maxDelayMs: 3000
-composer:
-  shape: claude
-theme:
-  dark: titanium
-  light: light
-update:
-  auto: false
+  modelFallback: true
+  fallbackRevertPolicy: cooldown-expiry
+  fallbackChains:
+    default:
+      - freeflow/deepseek-v4.1-flash-free:max
+      - freeflow/ovh-free/Qwen3.5-397B-A17B:high
+      - freeflow/nemotron-3.5-super-vl-free
+      - freeflow/beam-free:high
+      - freeflow/ovh-free/gpt-oss-120b:high
+      - freeflow/cline/nemotron-3.5-super-vl
+      - freeflow/openrouter/free
+    advisor:
+      - freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:high
+      - freeflow/ovh-free/Qwen3.5-397B-A17B:high
+      - freeflow/beam-free:high
+      - freeflow/ovh-free/gpt-oss-120b:high
+      - freeflow/openrouter/free
+    plan:
+      - freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:xhigh
+      - freeflow/ovh-free/Qwen3.5-397B-A17B:high
+      - freeflow/nemotron-3.5-super-vl-free
+      - freeflow/beam-free:max
+      - freeflow/ovh-free/gpt-oss-120b:high
+      - freeflow/openrouter/free
+    slow:
+      - freeflow/deepseek-v4.1-flash-free:max
+      - freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:xhigh
+      - freeflow/ovh-free/Qwen3.5-397B-A17B:high
+      - freeflow/nemotron-3.5-super-vl-free
+      - freeflow/beam-free:max
+      - freeflow/ovh-free/gpt-oss-120b:high
+      - freeflow/openrouter/free
+    smol:
+      - freeflow/flint-40b-free:low
+      - freeflow/ovh-free/Qwen3.6-27B:low
+      - freeflow/mimo-v2.6-flash-free:low
+      - freeflow/hy4-flash-free
+      - freeflow/nemotron-3.5-lightning-free:low
+      - freeflow/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free:low
+      - freeflow/ovh-free/gpt-oss-20b:low
+      - freeflow/ovh-free/Qwen3.5-9B:low
+      - freeflow/iceman-free:low
+      - freeflow/dots-studio/dots-3-note-preview:free:low
+      - freeflow/big-pickle
+      - freeflow/openrouter/free
+    vision:
+      - freeflow/cline/nemotron-3.5-super-vl
+      - freeflow/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free:high
+      - freeflow/openrouter/free
+
 setupVersion: 3
+
+theme:
+  dark: dark-gruvbox
+  light: light-gruvbox
+
+symbolPreset: nerd
+
+composer:
+  shape: rail
+
 statusLine:
-  preset: compact
-  separator: powerline-thin
-disabledMcpServers:
-  - agentdox
-extensions:
-  - /home/ziad/.omp/plugins/node_modules/.bun/auto-model-router@0.38.0+8e5822014ac0d853/node_modules/auto-model-router/omp-extension/router-embed.ts
-  - /home/ziad/.omp/plugins/node_modules/.bun/auto-model-router@0.38.0+8e5822014ac0d853/node_modules/auto-model-router/omp-extension/router-toast.ts
-  - /home/ziad/.omp/plugins/node_modules/.bun/auto-model-router@0.38.0+8e5822014ac0d853/node_modules/auto-model-router/omp-extension/router-configure.ts
+  preset: custom
+  separator: powerline
+  contextLine: percentage
+  showHookStatus: false
+  leftSegments:
+    - pi
+    - model
+    - subagents
+    - context_pct
+  rightSegments:
+    - usage
+    - token_rate
+    - git
+
+tui:
+  colorfulMarkdown: true
+  codeFrame: true
+  renderMermaid: true
+  renderSvg: true
+  vimMode: false

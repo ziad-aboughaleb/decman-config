@@ -59,7 +59,7 @@
       "enabled": false
     },
     "AlwaysTrust": {
-      "enabled": true,
+      "enabled": false,
       "domain": true,
       "file": true
     },
@@ -71,7 +71,7 @@
     },
     "BetterFolders": {
       "enabled": false,
-      "sidebar": true,
+      "sidebar": false,
       "sidebarAnim": false,
       "closeAllFolders": false,
       "closeAllHomeButton": false,
@@ -91,7 +91,7 @@
       "enabled": true
     },
     "BetterRoleDot": {
-      "enabled": true,
+      "enabled": false,
       "bothStyles": false,
       "copyRoleColorInProfilePopout": false
     },
@@ -112,7 +112,8 @@
     },
     "BlurNSFW": {
       "enabled": true,
-      "blurAmount": 10
+      "blurAmount": 15,
+      "ignoredChannels": ""
     },
     "CallTimer": {
       "enabled": true,
@@ -125,7 +126,8 @@
       "enabled": false
     },
     "ClientTheme": {
-      "enabled": false
+      "enabled": false,
+      "color": "313338"
     },
     "ColorSighted": {
       "enabled": false
@@ -155,10 +157,13 @@
       "enabled": true
     },
     "CustomCommands": {
-      "enabled": false
+      "enabled": true,
+      "tagsList": {}
     },
     "CustomIdle": {
-      "enabled": false
+      "enabled": false,
+      "idleTimeout": 10,
+      "remainInIdle": false
     },
     "CustomRPC": {
       "enabled": false
@@ -229,7 +234,7 @@
       "enabled": false
     },
     "GifPaste": {
-      "enabled": false
+      "enabled": true
     },
     "GreetStickerPicker": {
       "enabled": false
@@ -304,7 +309,7 @@
       "collapseDeleted": false,
       "deleteStyle": "text",
       "ignoreBots": true,
-      "ignoreSelf": false,
+      "ignoreSelf": true,
       "ignoreUsers": "",
       "ignoreChannels": "",
       "ignoreGuilds": "",
@@ -362,7 +367,7 @@
       "enabled": false
     },
     "NoTypingAnimation": {
-      "enabled": true
+      "enabled": false
     },
     "NoUnblockToJump": {
       "enabled": false
@@ -392,7 +397,7 @@
       "enabled": false
     },
     "petpet": {
-      "enabled": false
+      "enabled": true
     },
     "PictureInPicture": {
       "enabled": false
@@ -495,7 +500,9 @@
       "enabled": false
     },
     "SpotifyCrack": {
-      "enabled": false
+      "enabled": false,
+      "noSpotifyAutoPause": true,
+      "keepSpotifyActivityOnIdle": false
     },
     "SpotifyShareCommands": {
       "enabled": false
@@ -568,7 +575,9 @@
       "enabled": false
     },
     "ViewIcons": {
-      "enabled": false
+      "enabled": true,
+      "format": "webp",
+      "imgSize": "1024"
     },
     "ViewRaw": {
       "enabled": false
@@ -577,7 +586,7 @@
       "enabled": false
     },
     "VoiceMessages": {
-      "enabled": false
+      "enabled": true
     },
     "VolumeBooster": {
       "enabled": true,
@@ -642,7 +651,7 @@
       "enabled": false
     },
     "JumpToTop": {
-      "enabled": false
+      "enabled": true
     },
     "ExpressionManager": {
       "enabled": false
@@ -654,13 +663,17 @@
       "enabled": false
     },
     "BetterSearch": {
-      "enabled": false
+      "enabled": true
     },
     "NoSystemBadge": {
       "enabled": false
     },
     "BetterYouTubeEmbeds": {
       "enabled": true
+    },
+    "EditUsers": {
+      "enabled": true,
+      "users": {}
     }
   },
   "uiElements": {
@@ -677,7 +690,7 @@
     "authenticated": false,
     "url": "https://api.vencord.dev/",
     "settingsSync": false,
-    "settingsSyncVersion": 1795709717393
+    "settingsSyncVersion": 1796144811326
   },
   "nativeTitleBar": false,
   "disableBackgroundOptimization": true
