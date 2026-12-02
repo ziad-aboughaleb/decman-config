@@ -31,3 +31,8 @@ SYSTEMD_UNITS = [
   "sddm.service",
   "upower.service",
 ]
+
+SYSTEMD_USER_UNITS: list[str] = []
+CHANGE_HOOKS: list[str] = []
+POST_HOOKS: list[str] = []
+CRITICAL: bool = False

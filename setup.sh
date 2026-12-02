@@ -23,7 +23,14 @@ if [[ -n "$TARGET_USER" ]] && ! id "$TARGET_USER" &>/dev/null; then
 fi
 
 # Apply declarative system & dotfiles
-echo "==> Running decman..."
+echo "==> Running decman (initial sync)..."
 sudo decman --source "$CONFIG_DIR/source.py"
 
 echo "==> Setup complete!"
+echo ""
+echo "Next steps:"
+echo "  sudo decman                # sync configuration (default)"
+echo "  sudo decman --params diff  # audit: show diffs & drift (non-destructive)"
+echo "  sudo decman --params save  # capture: pull live edits, add drift to repo"
+echo "  sudo decman --params sync  # apply: deploy files, packages, units"
+echo "  sudo decman --params upgrade  # sync + full system upgrade"

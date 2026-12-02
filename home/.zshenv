@@ -25,9 +25,6 @@ export npm_config_cache="$XDG_CACHE_HOME/npm"
 # uv
 export PATH="/home/ziad/.local/share/../bin:$PATH"
 
-# Single-folder AI harness & router setup
-export AUTO_MODEL_ROUTER_HOME="$HOME/.omp/router"
-
 if [ -f "$HOME/.omp/.env" ]; then
   set -a
   source "$HOME/.omp/.env"

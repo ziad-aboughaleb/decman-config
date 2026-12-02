@@ -67,6 +67,10 @@ if IS_LAPTOP:
   SYSTEMD_UNITS.append("tlp.service")
 
 PACKAGES: list[str] = sorted(_packages)
+SYSTEMD_USER_UNITS: list[str] = []
+CHANGE_HOOKS: list[str] = []
+POST_HOOKS: list[str] = []
+CRITICAL: bool = True  # Hardware packages are critical for boot
 
 if __name__ == "__main__":
   print("cpu:", CPU_VENDOR)

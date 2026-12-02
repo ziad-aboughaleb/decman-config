@@ -29,6 +29,17 @@ PACKAGES = [
   "linux-firmware",
   "mkinitcpio",
   "sof-firmware",
+  # core system packages (provided by base but declared explicitly for safety checks)
+  "cryptsetup",
+  "dbus",
+  "dbus-broker",
+  "glibc",
+  "lvm2",
+  "mdadm",
+  "polkit",
+  "python",
+  "systemd",
+  "systemd-sysvcompat",
   # networking & security
   "bluez",
   "bluez-utils",
@@ -70,3 +81,7 @@ SYSTEMD_USER_UNITS = [
   "pipewire.socket",
   "wireplumber.service",
 ]
+
+CHANGE_HOOKS: list[str] = []
+POST_HOOKS: list[str] = []
+CRITICAL: bool = True  # Base system packages are critical for boot
