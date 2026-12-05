@@ -14,6 +14,7 @@ PACKAGES = [
   "epic-games-launcher-bin",
   # fps overlay
   "mangohud",
+  "mangojuice",
 ]
 
 SYSTEMD_UNITS: list[str] = []

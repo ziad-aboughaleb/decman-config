@@ -4,7 +4,10 @@
   "arRPC": true,
   "splashColor": "rgb(176, 179, 181)",
   "splashBackground": "rgb(28, 30, 33)",
-  "spellCheckLanguages": ["en-US", "en"],
+  "spellCheckLanguages": [
+    "en-US",
+    "en"
+  ],
   "hardwareVideoAcceleration": true,
   "customTitleBar": false,
   "clickTrayToShowHide": true,
@@ -41,8 +44,8 @@
   "WINDOW_BOUNDS": {
     "x": 16,
     "y": 10,
-    "width": 2560,
-    "height": 1600
+    "width": 1272,
+    "height": 1552
   },
   "enableHardwareAcceleration": false,
   "DESKTOP_PERF_KEEP_RENDERER_LOG_FILE_OPEN": true

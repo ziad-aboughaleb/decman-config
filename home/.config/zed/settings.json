@@ -59,7 +59,7 @@
     },
     "default_width": 400,
     "flexible": false,
-    "dock": "left"
+    "dock": "right"
   },
   "minimap": {
     "thumb": "hover"

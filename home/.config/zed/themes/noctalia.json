@@ -7,7 +7,11 @@
       "name": "Noctalia Dark",
       "appearance": "dark",
       "style": {
-        "accents": ["#b8bb26", "#fabd2f", "#83a598"],
+        "accents": [
+          "#b8bb26",
+          "#fabd2f",
+          "#83a598"
+        ],
         "background.appearance": "opaque",
         "border": "#57514e",
         "border.variant": "#76706c",
@@ -297,7 +301,11 @@
       "name": "Noctalia Light",
       "appearance": "light",
       "style": {
-        "accents": ["#98971a", "#d79921", "#458588"],
+        "accents": [
+          "#98971a",
+          "#d79921",
+          "#458588"
+        ],
         "background.appearance": "opaque",
         "border": "#bdae93",
         "border.variant": "#98896f",
@@ -587,7 +595,11 @@
       "name": "Noctalia Dark Transparent",
       "appearance": "dark",
       "style": {
-        "accents": ["#b8bb26", "#fabd2f", "#83a598"],
+        "accents": [
+          "#b8bb26",
+          "#fabd2f",
+          "#83a598"
+        ],
         "background.appearance": "transparent",
         "border": "#57514e",
         "border.variant": "#76706c",
@@ -877,7 +889,11 @@
       "name": "Noctalia Light Transparent",
       "appearance": "light",
       "style": {
-        "accents": ["#98971a", "#d79921", "#458588"],
+        "accents": [
+          "#98971a",
+          "#d79921",
+          "#458588"
+        ],
         "background.appearance": "transparent",
         "border": "#bdae93",
         "border.variant": "#98896f",
