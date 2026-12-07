@@ -18,21 +18,28 @@ excludes = [
 
 [formatter.shfmt]
 command = "shfmt"
-options = ["-i", "2", "-w"]
-includes = ["*.sh"]
+options = ["-i", "2", "-ci", "-bn", "-sr", "-w"]
+includes = ["*.sh", "*.bash"]
 
 [formatter.stylua]
 command = "stylua"
+options = ["--indent-type", "Spaces", "--indent-width", "2"]
 includes = ["*.lua"]
 
 [formatter.taplo]
 command = "taplo"
-options = ["fmt"]
+options = ["fmt", "--option", "indent_string=  "]
 includes = ["*.toml"]
 
 [formatter.texfmt]
 command = "tex-fmt"
+options = ["--tabsize", "2"]
 includes = ["*.tex", "*.sty", "*.cls"]
+
+[formatter.clang-format]
+command = "clang-format"
+options = ["-i", "--style={BasedOnStyle: LLVM, IndentWidth: 2, UseTab: Never}"]
+includes = ["*.c", "*.h", "*.cpp", "*.hpp", "*.cc", "*.hh", "*.cxx", "*.hxx"]
 
 [formatter.ruff-check]
 command = "ruff"
@@ -42,7 +49,7 @@ options = [
   "--exit-zero",
   "--isolated",
   "--config",
-  "line-length=240",
+  "line-length=120",
   "--config",
   "lint.select=['E', 'W', 'F', 'I', 'B', 'C4', 'UP', 'SIM', 'RUF']",
   "--config",
@@ -59,7 +66,7 @@ options = [
   "format",
   "--isolated",
   "--config",
-  "line-length=240",
+  "line-length=120",
   "--config",
   "indent-width=2",
   "--config",
@@ -76,6 +83,7 @@ priority = 2
 
 [formatter.prettier]
 command = "/home/ziad/.config/treefmt/prettier/my-prettier-tool"
+options = ["--tab-width", "2", "--use-tabs", "false"]
 includes = [
   "*.js",
   "*.jsx",
