@@ -9,16 +9,16 @@ PACKAGES = [
   "protonup-qt",
   "wine-staging",
   # launchers
+  "epic-games-launcher-bin",
   "lutris",
   "steam",
-  "epic-games-launcher-bin",
   # fps overlay
   "mangohud",
   "mangojuice",
 ]
 
-SYSTEMD_UNITS: list[str] = []
-SYSTEMD_USER_UNITS: list[str] = []
-CHANGE_HOOKS: list[str] = []
-POST_HOOKS: list[str] = []
-CRITICAL: bool = False
+SYSTEMD_UNITS = []
+SYSTEMD_USER_UNITS = []
+CHANGE_HOOKS = []
+POST_HOOKS = []
+CRITICAL = False

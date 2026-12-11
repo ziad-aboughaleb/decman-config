@@ -2,18 +2,22 @@
 
 PACKAGES = [
   # compositor & session
+  "greetd",
+  "greetd-tuigreet",
   "hyprland",
   "noctalia",
   "qt6-5compat",
-  "sddm",
   "uwsm",
+  "xdg-desktop-portal-gtk",
   "xdg-desktop-portal-hyprland",
   # essentials
   "ghostty",
   "ghostty-nautilus",
+  "gvfs",
   "hyprpicker",
   "nautilus",
   "paru",
+  "pavucontrol",
   "zsh",
   # theming & fonts
   "adw-gtk-theme",
@@ -28,11 +32,10 @@ PACKAGES = [
 ]
 
 SYSTEMD_UNITS = [
-  "sddm.service",
-  "upower.service",
+  "greetd.service",
 ]
 
-SYSTEMD_USER_UNITS: list[str] = []
-CHANGE_HOOKS: list[str] = []
-POST_HOOKS: list[str] = []
-CRITICAL: bool = False
+SYSTEMD_USER_UNITS = []
+CHANGE_HOOKS = []
+POST_HOOKS = []
+CRITICAL = False

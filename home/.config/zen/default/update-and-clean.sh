@@ -19,9 +19,9 @@ fi
 
 # Determine download method
 DOWNLOAD_METHOD=''
-if command -v curl >/dev/null; then
+if command -v curl > /dev/null; then
   DOWNLOAD_METHOD='curl --max-redirs 3 -so'
-elif command -v wget >/dev/null; then
+elif command -v wget > /dev/null; then
   DOWNLOAD_METHOD='wget --max-redirect 3 --quiet -O'
 else
   echo -e "${RED}This script requires curl or wget.${NC}"
@@ -30,7 +30,7 @@ fi
 
 download_file() {
   declare -r tf=$(mktemp)
-  $DOWNLOAD_METHOD "${tf}" "$1" &>/dev/null && echo "$tf" || echo ''
+  $DOWNLOAD_METHOD "${tf}" "$1" &> /dev/null && echo "$tf" || echo ''
 }
 
 get_profile_path() {
@@ -97,7 +97,7 @@ update_userjs() {
 
   # Check if user.js is a symlink to prevent destroying it
   if [ -L user.js ]; then
-    cat "$newfile" >user.js
+    cat "$newfile" > user.js
     rm "$newfile"
   else
     mv "$newfile" user.js
@@ -107,12 +107,12 @@ update_userjs() {
 
   # Append Overrides if exists (checks symlink or actual file)
   if [ -f "user-overrides.js" ]; then
-    echo "" >>user.js
-    cat "user-overrides.js" >>user.js
+    echo "" >> user.js
+    cat "user-overrides.js" >> user.js
     echo -e "${GREEN}user-overrides.js appended.${NC}"
   elif [ -f "$CURRDIR/user-overrides.js" ]; then
-    echo "" >>user.js
-    cat "$CURRDIR/user-overrides.js" >>user.js
+    echo "" >> user.js
+    cat "$CURRDIR/user-overrides.js" >> user.js
     echo -e "${GREEN}user-overrides.js appended from $CURRDIR.${NC}"
   else
     echo -e "${ORANGE}No user-overrides.js found. Skipping overrides.${NC}"
@@ -146,7 +146,7 @@ clean_prefs() {
     if [[ "$line" =~ $prefexp && $prefs != *"@@${BASH_REMATCH[1]}@@"* ]]; then
       prefs="${prefs}${BASH_REMATCH[1]}@@"
     fi
-  done <<<"$(grep -E "$prefexp" user.js)"
+  done <<< "$(grep -E "$prefexp" user.js)"
 
   local temp_prefs
   temp_prefs=$(mktemp)
@@ -154,12 +154,12 @@ clean_prefs() {
   while IFS='' read -r line || [[ -n "$line" ]]; do
     if [[ "$line" =~ ^$prefexp ]]; then
       if [[ $prefs != *"@@${BASH_REMATCH[1]}@@"* ]]; then
-        echo "$line" >>"$temp_prefs"
+        echo "$line" >> "$temp_prefs"
       fi
     else
-      echo "$line" >>"$temp_prefs"
+      echo "$line" >> "$temp_prefs"
     fi
-  done <prefs.js
+  done < prefs.js
 
   mv "$temp_prefs" prefs.js
   echo -e "${GREEN}prefs.js successfully cleaned!${NC}"

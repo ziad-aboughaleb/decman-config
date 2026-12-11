@@ -1,22 +1,22 @@
 -- Helper: Tags an array of window matches
 local function tagged_rule(tag, matches, field)
-	for _, match in ipairs(matches) do
-		if field then
-			local t = {}
-			t[field] = match
-			match = t
-		end
-		hl.window_rule({ match = match, tag = "+" .. tag })
-	end
+  for _, match in ipairs(matches) do
+    if field then
+      local t = {}
+      t[field] = match
+      match = t
+    end
+    hl.window_rule({ match = match, tag = "+" .. tag })
+  end
 end
 
 -- Helper: Creates the actual rule for a tag
 local function create_tag(tag, rules)
-	local rule = { match = { tag = tag } }
-	for k, v in pairs(rules) do
-		rule[k] = v
-	end
-	hl.window_rule(rule)
+  local rule = { match = { tag = tag } }
+  for k, v in pairs(rules) do
+    rule[k] = v
+  end
+  hl.window_rule(rule)
 end
 
 -- Tag Definitions
@@ -42,11 +42,11 @@ hl.window_rule({ match = { float = true, xwayland = false }, center = true })
 
 -- Picture-in-Picture
 hl.window_rule({
-	match = { title = "Picture(-| )in(-| )[Pp]icture" },
-	move = "(monitor_w*0.98-window_w) (monitor_h*0.97-window_h)",
-	pin = true,
-	float = true,
-	keep_aspect_ratio = true,
+  match = { title = "Picture(-| )in(-| )[Pp]icture" },
+  move = "(monitor_w*0.98-window_w) (monitor_h*0.97-window_h)",
+  pin = true,
+  float = true,
+  keep_aspect_ratio = true,
 })
 
 ----------------------
@@ -55,45 +55,45 @@ hl.window_rule({
 
 -- Opaque Apps
 tagged_rule(opaque_tag, {
-	"foot",
-	"ghostty", -- Terminals
-	"equibop",
-	"vesktop", -- Discord clients
-	"org.quickshell", -- Shell
-	"feh|imv|swappy", -- Image viewers
-	"krita|gimp|inkscape|darktable", -- Image editors
-	"resolve|kdenlive|shotcut", -- Video editors
-	"blender|godot", -- 3D editors
+  "foot",
+  "ghostty", -- Terminals
+  "equibop",
+  "vesktop", -- Discord clients
+  "org.quickshell", -- Shell
+  "feh|imv|swappy", -- Image viewers
+  "krita|gimp|inkscape|darktable", -- Image editors
+  "resolve|kdenlive|shotcut", -- Video editors
+  "blender|godot", -- 3D editors
 }, "class")
 
 -- Floating Apps
 tagged_rule(float_tag, {
-	"guifetch",
-	"yad|zenity",
-	"wev", -- Utilities/Dialogs
-	"org.gnome.FileRoller|file-roller", -- Archives
-	"blueman-manager", -- Bluetooth
-	"feh|imv|swappy",
-	"org.quickshell", -- Viewers/Shell
+  "guifetch",
+  "yad|zenity",
+  "wev", -- Utilities/Dialogs
+  "org.gnome.FileRoller|file-roller", -- Archives
+  "blueman-manager", -- Bluetooth
+  "feh|imv|swappy",
+  "org.quickshell", -- Viewers/Shell
 }, "class")
 
 tagged_rule(float_tag, {
-	"File (Operation|Upload)( Progress)?", -- File operations
-	".* Properties",
-	'Rename ".*"', -- File info/rename
+  "File (Operation|Upload)( Progress)?", -- File operations
+  ".* Properties",
+  'Rename ".*"', -- File info/rename
 }, "title")
 
 -- Sized Floaters
 tagged_rule(float_60_70_tag, {
-	"(Select|Open)( a)? (File|Folder)(s)?",
-	"Save As",
+  "(Select|Open)( a)? (File|Folder)(s)?",
+  "Save As",
 }, "title")
 tagged_rule(float_60_70_tag, {
-	{ title = "(Save|Export) Image", class = "gimp" },
+  { title = "(Save|Export) Image", class = "gimp" },
 })
 tagged_rule(float_60_70_tag, {
-	"org.pulseaudio.pavucontrol|com.saivert.pwvucontrol",
-	"yad-icon-browser",
+  "org.pulseaudio.pavucontrol|com.saivert.pwvucontrol",
+  "yad-icon-browser",
 }, "class")
 
 tagged_rule(float_70_80_tag, { "org.gnome.Settings" }, "class")
@@ -104,8 +104,8 @@ tagged_rule(game_tag, { "steam_app_[0-9]+", "steam_app_default", "gamescope" }, 
 
 -- XWayland Popups
 tagged_rule(xwl_popup_tag, {
-	{ xwayland = true, title = "win[0-9]+" },
-	{ xwayland = true, title = "", class = "", initial_title = "", initial_class = "" },
+  { xwayland = true, title = "win[0-9]+" },
+  { xwayland = true, title = "", class = "", initial_title = "", initial_class = "" },
 })
 
 -- Special Workspaces
@@ -136,11 +136,11 @@ create_tag(float_60_70_tag, { float = true, size = "(monitor_w*0.6) (monitor_h*0
 create_tag(float_70_80_tag, { float = true, size = "(monitor_w*0.7) (monitor_h*0.8)", center = true })
 create_tag(game_tag, { opaque = true, immediate = true, idle_inhibit = "always" })
 create_tag(xwl_popup_tag, {
-	no_dim = true,
-	no_shadow = true,
-	no_blur = true,
-	opaque = true,
-	rounding = math.min(10, vars.windowRounding),
+  no_dim = true,
+  no_shadow = true,
+  no_blur = true,
+  opaque = true,
+  rounding = math.min(10, vars.windowRounding),
 })
 create_tag(system_monitor_tag, { workspace = "special:sysmon" })
 create_tag(music_player_tag, { workspace = "special:music" })
@@ -167,6 +167,6 @@ hl.layer_rule({ match = { namespace = "launcher" }, animation = "popin 80%", blu
 
 -- Noctalia Shell UI
 hl.layer_rule({
-	match = { namespace = "noctalia-.*" },
-	no_anim = true,
+  match = { namespace = "noctalia-.*" },
+  no_anim = true,
 })

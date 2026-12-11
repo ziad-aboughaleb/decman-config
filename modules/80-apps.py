@@ -2,10 +2,10 @@
 
 PACKAGES = [
   # gui utilities
+  "aur:motrix-bin",
   "baobab",
   "bleachbit",
   "gnome-disk-utility",
-  "aur:motrix-bin",
   "localsend",
   "loupe",
   "papers",
@@ -13,18 +13,17 @@ PACKAGES = [
   "showtime",
   # media & creation
   "obs-studio",
-  "spotify-launcher",
   # personal & social
+  "zen-browser-bin",
   "discord",
   "telegram-desktop",
-  "zen-browser-bin",
   # gaming & editors
   "aur:freesmlauncher-bin",
   "zed",
 ]
 
-SYSTEMD_UNITS: list[str] = []
-SYSTEMD_USER_UNITS: list[str] = []
-CHANGE_HOOKS: list[str] = []
-POST_HOOKS: list[str] = []
-CRITICAL: bool = False
+SYSTEMD_UNITS = []
+SYSTEMD_USER_UNITS = []
+CHANGE_HOOKS = []
+POST_HOOKS = []
+CRITICAL = False

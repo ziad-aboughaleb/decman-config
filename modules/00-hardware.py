@@ -6,46 +6,83 @@ Stays importable without decman or root using stdlib only.
 """
 
 import pathlib
+import platform
 
 CPUINFO = pathlib.Path("/proc/cpuinfo")
 PCI_DEVICES = pathlib.Path("/sys/bus/pci/devices")
 POWER_SUPPLY = pathlib.Path("/sys/class/power_supply")
+MODULES_DIR = pathlib.Path("/usr/lib/modules")
 
-# PCI vendor ID -> driver packages (32-bit Vulkan/ICD included for Steam/Proton)
+CPU_PACKAGES: dict[str, str] = {
+  "GenuineIntel": "intel-ucode",
+  "AuthenticAMD": "amd-ucode",
+}
+
+# PCI vendor ID -> core GPU + 32-bit Vulkan/OpenGL packages (for Steam/Proton)
 GPU_PACKAGES: dict[str, set[str]] = {
-  "0x1002": {"lib32-vulkan-icd-loader", "lib32-vulkan-radeon", "vulkan-radeon"},
-  "0x10de": {"lib32-nvidia-utils", "nvidia-open-dkms", "nvidia-prime", "nvidia-utils"},
-  "0x8086": {"lib32-vulkan-icd-loader", "lib32-vulkan-intel", "vulkan-intel"},
+  "0x1002": {
+    "lib32-mesa",
+    "lib32-vulkan-icd-loader",
+    "lib32-vulkan-radeon",
+    "mesa",
+    "vulkan-radeon",
+  },
+  "0x10de": {
+    "lib32-nvidia-utils",
+    "lib32-vulkan-icd-loader",
+    "libva-nvidia-driver",
+    "nvidia-open-dkms",
+    "nvidia-utils",
+  },
+  "0x8086": {
+    "intel-media-driver",
+    "lib32-mesa",
+    "lib32-vulkan-icd-loader",
+    "lib32-vulkan-intel",
+    "mesa",
+    "vulkan-intel",
+  },
 }
 
 
-def _cpu_vendor() -> str | None:
+def _read_text(path: pathlib.Path) -> str:
   try:
-    text = CPUINFO.read_text(encoding="utf-8", errors="replace").lower()
+    return path.read_text(encoding="utf-8", errors="replace").strip()
   except OSError:
-    return None
-  return next((v for v in ("intel", "amd") if v in text), None)
+    return ""
+
+
+def _cpu_vendor() -> str | None:
+  for line in _read_text(CPUINFO).splitlines():
+    if line.startswith("vendor_id"):
+      _, _, vendor = line.partition(":")
+      return vendor.strip()
+  return None
 
 
 def _gpu_vendor_ids() -> set[str]:
   ids: set[str] = set()
   for device in PCI_DEVICES.glob("*"):
-    try:
-      if device.joinpath("class").read_text().strip().startswith("0x03"):
-        ids.add(device.joinpath("vendor").read_text().strip().lower())
-    except OSError:
-      continue
+    if _read_text(device / "class").startswith("0x03"):
+      vendor = _read_text(device / "vendor").lower()
+      if vendor:
+        ids.add(vendor)
   return ids
 
 
 def _has_battery() -> bool:
-  for supply in POWER_SUPPLY.glob("BAT*"):
-    try:
-      if supply.joinpath("type").read_text().strip().lower() == "battery":
+  for supply in POWER_SUPPLY.glob("*"):
+    if _read_text(supply / "type").lower() == "battery":
+      scope = _read_text(supply / "scope").lower()
+      if scope in ("", "system"):
         return True
-    except OSError:
-      continue
   return False
+
+
+def _kernel_headers() -> str | None:
+  # Arch stores the kernel package name (e.g., "linux", "linux-zen") in pkgbase
+  pkgbase = _read_text(MODULES_DIR / platform.release() / "pkgbase")
+  return f"{pkgbase}-headers" if pkgbase else None
 
 
 CPU_VENDOR = _cpu_vendor()
@@ -53,20 +90,25 @@ GPU_VENDORS = _gpu_vendor_ids()
 IS_LAPTOP = _has_battery()
 
 _packages: set[str] = set()
-if CPU_VENDOR == "intel":
-  _packages.add("intel-ucode")
-elif CPU_VENDOR == "amd":
-  _packages.add("amd-ucode")
+
+if CPU_VENDOR in CPU_PACKAGES:
+  _packages.add(CPU_PACKAGES[CPU_VENDOR])
 
 for _vendor in GPU_VENDORS:
   _packages |= GPU_PACKAGES.get(_vendor, set())
+
+if "0x10de" in GPU_VENDORS:
+  if len(GPU_VENDORS) > 1:
+    _packages.add("nvidia-prime")
+  if _headers := _kernel_headers():
+    _packages.add(_headers)
 
 SYSTEMD_UNITS: list[str] = []
 if IS_LAPTOP:
   _packages |= {"brightnessctl", "powertop", "tlp"}
   SYSTEMD_UNITS.append("tlp.service")
 
-PACKAGES: list[str] = sorted(_packages)
+PACKAGES = sorted(_packages)
 SYSTEMD_USER_UNITS: list[str] = []
 CHANGE_HOOKS: list[str] = []
 POST_HOOKS: list[str] = []

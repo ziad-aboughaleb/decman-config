@@ -1,0 +1,27 @@
+[
+  {
+    "label": "Run Python ($ZED_FILENAME)",
+    "command": "python3",
+    "args": ["$ZED_FILE"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "reveal": "always",
+    "save": "current",
+    "tags": ["python"]
+  },
+  {
+    "label": "Run C++ ($ZED_FILENAME)",
+    "command": "sh",
+    "args": [
+      "-c",
+      "clang++ -std=c++20 \"$1\" -o /tmp/zed_out && /tmp/zed_out",
+      "--",
+      "$ZED_FILE"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "reveal": "always",
+    "save": "current",
+    "tags": ["cpp"]
+  }
+]

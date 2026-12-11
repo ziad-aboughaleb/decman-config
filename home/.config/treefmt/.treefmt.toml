@@ -83,7 +83,6 @@ priority = 2
 
 [formatter.prettier]
 command = "/home/ziad/.config/treefmt/prettier/my-prettier-tool"
-options = ["--tab-width", "2", "--use-tabs", "false"]
 includes = [
   "*.js",
   "*.jsx",

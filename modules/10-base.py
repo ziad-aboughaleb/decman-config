@@ -29,10 +29,9 @@ PACKAGES = [
   "linux-firmware",
   "mkinitcpio",
   "sof-firmware",
-  # core system packages (provided by base but declared explicitly for safety checks)
+  # core system packages (declared explicitly for safety checks)
   "cryptsetup",
-  "dbus",
-  "dbus-broker",
+  "dbus-broker-units",
   "glibc",
   "lvm2",
   "mdadm",
@@ -44,15 +43,14 @@ PACKAGES = [
   "bluez",
   "bluez-utils",
   "gnome-keyring",
-  "networkmanager",
   "iwd",
+  "networkmanager",
   "sbctl",
   "sudo",
   "ufw",
   # audio (pipewire)
   "gst-plugin-pipewire",
   "libpulse",
-  "pavucontrol",
   "pipewire",
   "pipewire-alsa",
   "pipewire-jack",
@@ -68,11 +66,10 @@ SYSTEMD_UNITS = [
   "cachyos-rate-mirrors.timer",
   "fstrim.timer",
   "getty@tty1.service",
-  "getty@tty2.service",
-  "getty@tty3.service",
-  "getty@tty4.service",
   "snapper-cleanup.timer",
+  "snapper-timeline.timer",
   "systemd-timesyncd.service",
+  "limine-snapper-sync.service",
   "ufw.service",
 ]
 
@@ -82,6 +79,9 @@ SYSTEMD_USER_UNITS = [
   "wireplumber.service",
 ]
 
-CHANGE_HOOKS: list[str] = []
-POST_HOOKS: list[str] = []
-CRITICAL: bool = True  # Base system packages are critical for boot
+CHANGE_HOOKS = [
+  "limine-update && limine-snapper-sync",
+]
+
+POST_HOOKS = []
+CRITICAL = True  # Base system packages are critical for boot

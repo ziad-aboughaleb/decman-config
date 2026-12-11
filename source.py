@@ -247,7 +247,11 @@ def main() -> None:
     managed = set(decman.files) | set(decman.symlinks)
     prefixes = tuple(f"{d.rstrip('/')}/" for d in SYS_DIRS)
     owned = {p for p in ql if p.startswith(prefixes) and not p.endswith("/")}
-    modified = {stripped.removesuffix("[modified]").strip() for raw in qii if (stripped := raw.strip()).startswith(prefixes) and stripped.endswith("[modified]")}
+    modified = {
+      stripped.removesuffix("[modified]").strip()
+      for raw in qii
+      if (stripped := raw.strip()).startswith(prefixes) and stripped.endswith("[modified]")
+    }
 
     for scan_root in SYS_DIRS:
       for root, dirs, files in os.walk(scan_root):
@@ -280,10 +284,25 @@ def main() -> None:
         f"{len(STATE.aur_pkgs)} aur" if STATE.aur_pkgs else "",
         f"upgrade: {upgrade}",
       ),
-      *row("units", f"{len(STATE.units)} system" if STATE.units else "", f"{len(STATE.user_units)} user" if STATE.user_units else ""),
-      *row("files", f"{len(decman.files)} managed" if decman.files else "", f"{len(decman.symlinks)} symlinks" if decman.symlinks else ""),
-      *row("hooks", f"{len(STATE.change_hooks)} on-change" if STATE.change_hooks else "", f"{len(STATE.post_hooks)} post-update" if STATE.post_hooks else ""),
-      *row("pkgdrift", c(f"{len(STATE.pkg_drift)} unmanaged ({', '.join(STATE.pkg_drift)})", "yellow") if STATE.pkg_drift else ""),
+      *row(
+        "units",
+        f"{len(STATE.units)} system" if STATE.units else "",
+        f"{len(STATE.user_units)} user" if STATE.user_units else "",
+      ),
+      *row(
+        "files",
+        f"{len(decman.files)} managed" if decman.files else "",
+        f"{len(decman.symlinks)} symlinks" if decman.symlinks else "",
+      ),
+      *row(
+        "hooks",
+        f"{len(STATE.change_hooks)} on-change" if STATE.change_hooks else "",
+        f"{len(STATE.post_hooks)} post-update" if STATE.post_hooks else "",
+      ),
+      *row(
+        "pkgdrift",
+        c(f"{len(STATE.pkg_drift)} unmanaged ({', '.join(STATE.pkg_drift)})", "yellow") if STATE.pkg_drift else "",
+      ),
       *row("sysdrift", c(f"{len(STATE.sys_drift)} unmanaged", "yellow") if STATE.sys_drift else ""),
     ]
     if not STATE.aur_ok and STATE.aur_pkgs:
@@ -382,11 +401,18 @@ def main() -> None:
     if STATE.user_units:
       systemd.enabled_user_units.setdefault(USER, set()).update(STATE.user_units)
 
-  if STATE.change_hooks:
-    decman.on_change(lambda *_: run_hooks(STATE.change_hooks, "on-change"))  # type: ignore[attr-defined]
+  if STATE.change_hooks or STATE.post_hooks:
 
-  if STATE.post_hooks:
-    decman.after_update(lambda *_: run_hooks(STATE.post_hooks, "post-update"))  # type: ignore[attr-defined]
+    class _HooksModule(decman.Module):
+      def on_change(self, store: object) -> None:
+        if STATE.change_hooks:
+          run_hooks(STATE.change_hooks, "on-change")
+
+      def after_update(self, store: object) -> None:
+        if STATE.post_hooks:
+          run_hooks(STATE.post_hooks, "post-update")
+
+    decman.modules.append(_HooksModule("config-hooks"))
 
   map_tree(FILES_DIR, "", "root")
   map_tree(HOME_DIR, str(HOME), USER, symlink=True)

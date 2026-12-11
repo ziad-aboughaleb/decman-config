@@ -11,8 +11,8 @@ PACKAGES = [
   # "aur:package-name",
 ]
 
-SYSTEMD_UNITS: list[str] = []
-SYSTEMD_USER_UNITS: list[str] = []
-CHANGE_HOOKS: list[str] = []
-POST_HOOKS: list[str] = []
-CRITICAL: bool = False
+SYSTEMD_UNITS = []
+SYSTEMD_USER_UNITS = []
+CHANGE_HOOKS = []
+POST_HOOKS = []
+CRITICAL = False

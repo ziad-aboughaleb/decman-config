@@ -30,31 +30,31 @@ hl.bind("SUPER + S", hl.dsp.layout("togglesplit"))
 -- Focus & Move (Directional)
 local dirs = { left = "left", right = "right", up = "up", down = "down" }
 for key, dir in pairs(dirs) do
-	hl.bind("SUPER + " .. key, hl.dsp.focus({ direction = dir }))
-	hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ direction = dir }))
+  hl.bind("SUPER + " .. key, hl.dsp.focus({ direction = dir }))
+  hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ direction = dir }))
 end
 
 -- Workspaces 1-10
 for i = 1, 10 do
-	local key = i == 10 and "0" or tostring(i)
-	hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = tostring(i) }))
-	hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = tostring(i) }))
+  local key = i == 10 and "0" or tostring(i)
+  hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = tostring(i) }))
+  hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = tostring(i) }))
 end
 
 -- Hardware & Media Controls
 local hardware_binds = {
-	XF86AudioRaiseVolume = vars.volumeUp,
-	XF86AudioLowerVolume = vars.volumeDown,
-	XF86AudioMute = vars.volumeMute,
-	XF86AudioMicMute = vars.micMute,
-	XF86MonBrightnessUp = vars.brightnessUp,
-	XF86MonBrightnessDown = vars.brightnessDown,
-	XF86AudioNext = vars.mediaNext,
-	XF86AudioPause = vars.mediaToggle,
-	XF86AudioPlay = vars.mediaToggle,
-	XF86AudioPrev = vars.mediaPrev,
+  XF86AudioRaiseVolume = vars.volumeUp,
+  XF86AudioLowerVolume = vars.volumeDown,
+  XF86AudioMute = vars.volumeMute,
+  XF86AudioMicMute = vars.micMute,
+  XF86MonBrightnessUp = vars.brightnessUp,
+  XF86MonBrightnessDown = vars.brightnessDown,
+  XF86AudioNext = vars.mediaNext,
+  XF86AudioPause = vars.mediaToggle,
+  XF86AudioPlay = vars.mediaToggle,
+  XF86AudioPrev = vars.mediaPrev,
 }
 
 for key, cmd in pairs(hardware_binds) do
-	hl.bind(key, hl.dsp.exec_cmd(cmd))
+  hl.bind(key, hl.dsp.exec_cmd(cmd))
 end

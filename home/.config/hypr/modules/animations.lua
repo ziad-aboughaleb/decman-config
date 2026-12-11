@@ -1,7 +1,7 @@
 hl.config({
-	animations = {
-		enabled = true,
-	},
+  animations = {
+    enabled = true,
+  },
 })
 
 -- Curves (Modern, smooth ease-outs, no bouncing)

@@ -2,20 +2,24 @@
 
 PACKAGES = [
   # cli utilities
-  "aur:oh-my-pi-bin",
   "aur:graphify-bin",
-  "aur:k6-bin",
+  "aur:oh-my-pi-bin",
   "btop",
+  "eza",
   "fastfetch",
-  "github-cli",
   "git",
+  "github-cli",
+  "lazygit",
   "nano",
+  "openssh",
+  "ripgrep",
   # runtimes & package managers
   "bun",
   "uv",
   # formatters & linters
   "aur:tex-fmt-bin",
   "aur:treefmt",
+  "clang",
   "jq",
   "ruff",
   "shfmt",
@@ -23,8 +27,8 @@ PACKAGES = [
   "taplo-cli",
 ]
 
-SYSTEMD_UNITS: list[str] = []
-SYSTEMD_USER_UNITS: list[str] = []
-CHANGE_HOOKS: list[str] = []
-POST_HOOKS: list[str] = []
-CRITICAL: bool = False
+SYSTEMD_UNITS = []
+SYSTEMD_USER_UNITS = []
+CHANGE_HOOKS = []
+POST_HOOKS = []
+CRITICAL = False

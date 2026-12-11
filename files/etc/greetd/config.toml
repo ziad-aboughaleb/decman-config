@@ -1,0 +1,15 @@
+[terminal]
+vt = 1
+
+[default_session]
+command = """tuigreet \
+  --time \
+  --time-format '%H:%M' \
+  --asterisks \
+  --asterisks-char '•' \
+  --remember \
+  --remember-user-session \
+  --greeting 'Welcome back' \
+  --theme 'border=yellow;text=white;prompt=green;time=yellow;action=blue;button=yellow;container=black;input=white' \
+  --cmd start-hyprland"""
+user = "greeter"
