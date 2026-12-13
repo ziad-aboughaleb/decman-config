@@ -19,16 +19,16 @@ Black, white, and a ramp of grays, with one accent that only appears where it me
 
 **Color.** Sample values from a neutral ramp, with contrast against the page. Use the project's own ramp if it has one.
 
-| Role | Light | Dark |
-|---|---|---|
-| Page | `#FFFFFF` | `#0A0A0A` |
-| Raised surface (menus, popovers, sheets) | `#FFFFFF` with a hairline | `#171717` |
-| Text | `#0A0A0A`, 19.8:1 | `#EDEDED`, 16.9:1 |
-| Secondary text | `#525252`, 7.8:1 | `#A3A3A3`, 7.9:1 |
-| Disabled and placeholder | `#737373`, 4.7:1 | `#8F8F8F`, 6.1:1 |
-| Hairline | `#E5E5E5` | `#262626` |
-| Accent | the brand | the brand, lightened if it fails 4.5:1 |
-| Status | red, amber, green, each with a word or icon | the same, lightened |
+| Role                                     | Light                                       | Dark                                   |
+| ---------------------------------------- | ------------------------------------------- | -------------------------------------- |
+| Page                                     | `#FFFFFF`                                   | `#0A0A0A`                              |
+| Raised surface (menus, popovers, sheets) | `#FFFFFF` with a hairline                   | `#171717`                              |
+| Text                                     | `#0A0A0A`, 19.8:1                           | `#EDEDED`, 16.9:1                      |
+| Secondary text                           | `#525252`, 7.8:1                            | `#A3A3A3`, 7.9:1                       |
+| Disabled and placeholder                 | `#737373`, 4.7:1                            | `#8F8F8F`, 6.1:1                       |
+| Hairline                                 | `#E5E5E5`                                   | `#262626`                              |
+| Accent                                   | the brand                                   | the brand, lightened if it fails 4.5:1 |
+| Status                                   | red, amber, green, each with a word or icon | the same, lightened                    |
 
 Status colors are for status. If nothing on screen is failing, late, or done, nothing on screen is red, amber, or green.
 
@@ -43,15 +43,15 @@ Status colors are for status. If nothing on screen is failing, late, or done, no
 
 ## Components
 
-| Stack | Use |
-|---|---|
-| Web | CSS custom properties for the roles at `:root`, with `prefers-color-scheme` and `color-scheme`. Tables as `<table>` with sticky headers. `<dialog>`, the `popover` attribute, real `<select>`. In a Tailwind or shadcn/ui project, change the theme variables, not each class. |
-| SwiftUI, UIKit | Semantic colors with the accent as the tint; `List` with `.listStyle(.plain)` and separators, `Table` on iPad and Mac. |
-| Jetpack Compose | A `ColorScheme` with neutral surfaces and the brand as `primary`; `ListItem` and `HorizontalDivider`, no `Card` per row. |
-| Android Views (XML) | A `Theme.Material3` child theme with neutral surfaces and the brand as `colorPrimary`; lists as `RecyclerView` rows with hairline dividers, no `CardView` per row. |
-| Flutter | A `ColorScheme` with neutral surfaces and the brand as `primary`; `ListTile` with `Divider`, `DataTable` for tabular data. |
-| React Native, Expo | The roles in the project's theme; `FlatList` with a hairline `ItemSeparatorComponent` (`StyleSheet.hairlineWidth`). |
-| Ionic, Capacitor | The roles as Ionic theme variables: `--ion-background-color`, `--ion-text-color`, `--ion-color-primary` for the brand, plus `--ion-background-color-step-*` and `--ion-text-color-step-*` for the neutral ramp; `ion-list` with `lines="full"` instead of cards, `ion-content` without padding tricks. |
+| Stack               | Use                                                                                                                                                                                                                                                                                                    |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Web                 | CSS custom properties for the roles at `:root`, with `prefers-color-scheme` and `color-scheme`. Tables as `<table>` with sticky headers. `<dialog>`, the `popover` attribute, real `<select>`. In a Tailwind or shadcn/ui project, change the theme variables, not each class.                         |
+| SwiftUI, UIKit      | Semantic colors with the accent as the tint; `List` with `.listStyle(.plain)` and separators, `Table` on iPad and Mac.                                                                                                                                                                                 |
+| Jetpack Compose     | A `ColorScheme` with neutral surfaces and the brand as `primary`; `ListItem` and `HorizontalDivider`, no `Card` per row.                                                                                                                                                                               |
+| Android Views (XML) | A `Theme.Material3` child theme with neutral surfaces and the brand as `colorPrimary`; lists as `RecyclerView` rows with hairline dividers, no `CardView` per row.                                                                                                                                     |
+| Flutter             | A `ColorScheme` with neutral surfaces and the brand as `primary`; `ListTile` with `Divider`, `DataTable` for tabular data.                                                                                                                                                                             |
+| React Native, Expo  | The roles in the project's theme; `FlatList` with a hairline `ItemSeparatorComponent` (`StyleSheet.hairlineWidth`).                                                                                                                                                                                    |
+| Ionic, Capacitor    | The roles as Ionic theme variables: `--ion-background-color`, `--ion-text-color`, `--ion-color-primary` for the brand, plus `--ion-background-color-step-*` and `--ion-text-color-step-*` for the neutral ramp; `ion-list` with `lines="full"` instead of cards, `ion-content` without padding tricks. |
 
 ## Do
 

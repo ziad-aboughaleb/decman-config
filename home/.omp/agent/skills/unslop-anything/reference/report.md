@@ -29,14 +29,14 @@ Every finding cites `file:line` and says what the code does now. A review from c
 
 Score each dimension 0 to 4 from what you saw. A score needs a reason: the worst finding in that dimension, or what earned the 4.
 
-| Dimension | Asks | 0 | 4 |
-|---|---|---|---|
-| Task path | Can people do what they came to do, fast, with controls where they expect them and nothing in the way? | Core task blocked or interrupted | Core task direct, thumb reachable, uninterrupted |
-| Truth | Do labels, numbers, and states say what is true? | Errors shown as empty, invented data | Every number and state is real and labeled |
-| Native fit | Navigation, gestures, controls, and safe areas as the platform expects. On the web: real buttons and links, URLs and back that work, focus, zoom, and native form controls | A website in a phone, or a web page that breaks the web | A fluent user trusts every screen |
-| States and input | Loading, empty, error, offline, pressed, keyboard | Happy path only | Every state designed and reachable |
-| Access | Targets, contrast, text scaling, screen reader labels and order | Unusable with a screen reader or large text | Labeled, ordered, scales cleanly |
-| Specificity | Does it look like this product, not a template, old or new? | Could be any app; generated tells throughout | Built from this product's content and voice |
+| Dimension        | Asks                                                                                                                                                                       | 0                                                       | 4                                                |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------ |
+| Task path        | Can people do what they came to do, fast, with controls where they expect them and nothing in the way?                                                                     | Core task blocked or interrupted                        | Core task direct, thumb reachable, uninterrupted |
+| Truth            | Do labels, numbers, and states say what is true?                                                                                                                           | Errors shown as empty, invented data                    | Every number and state is real and labeled       |
+| Native fit       | Navigation, gestures, controls, and safe areas as the platform expects. On the web: real buttons and links, URLs and back that work, focus, zoom, and native form controls | A website in a phone, or a web page that breaks the web | A fluent user trusts every screen                |
+| States and input | Loading, empty, error, offline, pressed, keyboard                                                                                                                          | Happy path only                                         | Every state designed and reachable               |
+| Access           | Targets, contrast, text scaling, screen reader labels and order                                                                                                            | Unusable with a screen reader or large text             | Labeled, ordered, scales cleanly                 |
+| Specificity      | Does it look like this product, not a template, old or new?                                                                                                                | Could be any app; generated tells throughout            | Built from this product's content and voice      |
 
 Total out of 24:
 

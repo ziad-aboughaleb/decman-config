@@ -41,18 +41,18 @@ Canvas, WebGL, 3D (captured with `--clock virtual --gl`, see `references/webgl.m
 
 ## Reading failures → usual fix
 
-| Symptom | Usual cause | Fix |
-|---|---|---|
-| everything shifted by the same offset, shape identical | trigger latency or missing delay | add/adjust the initial delay; check `--wait-before` |
-| clone shorter and front-loaded | easing too aggressive (expo vs quint), or duration from visible window instead of declared | use `easing.ts` fitted `durationMs`, set the declared duration |
-| clone ends on time but starts late | delay too long, duration too short | fix both together |
-| bars spread evenly in clone, spiky in reference | linear or ease-in-out where the reference is ease-out | change easing family |
-| mismatch high at rest frames | layout/style differences, font fallback, crop differs | fix capture crop; for pixel-faithful load the font, fix sizes |
-| reference overshoots, clone does not | spring vs bezier | use a spring (Framer `type: "spring"`, GSAP `back.out`/`elastic`, CSS `linear()` with sampled spring) |
-| stagger gaps differ | per-item delay math | `delay = base + index × step`; check index source |
-| activity in clone where reference is still | an element animates that should not, or a hover state is triggered by the mouse position | move the mouse out, remove the stray transition |
-| only the last frames differ | fill-mode or end state (`forwards` missing), or final value rounds differently | set `animation-fill-mode: forwards` / `fill: "forwards"` |
-| scroll trigger: clone starts earlier/later | IntersectionObserver threshold / rootMargin differ | match threshold to the reference's entry point in `track.json` (`y` where motion begins) |
+| Symptom                                                | Usual cause                                                                                | Fix                                                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| everything shifted by the same offset, shape identical | trigger latency or missing delay                                                           | add/adjust the initial delay; check `--wait-before`                                                   |
+| clone shorter and front-loaded                         | easing too aggressive (expo vs quint), or duration from visible window instead of declared | use `easing.ts` fitted `durationMs`, set the declared duration                                        |
+| clone ends on time but starts late                     | delay too long, duration too short                                                         | fix both together                                                                                     |
+| bars spread evenly in clone, spiky in reference        | linear or ease-in-out where the reference is ease-out                                      | change easing family                                                                                  |
+| mismatch high at rest frames                           | layout/style differences, font fallback, crop differs                                      | fix capture crop; for pixel-faithful load the font, fix sizes                                         |
+| reference overshoots, clone does not                   | spring vs bezier                                                                           | use a spring (Framer `type: "spring"`, GSAP `back.out`/`elastic`, CSS `linear()` with sampled spring) |
+| stagger gaps differ                                    | per-item delay math                                                                        | `delay = base + index × step`; check index source                                                     |
+| activity in clone where reference is still             | an element animates that should not, or a hover state is triggered by the mouse position   | move the mouse out, remove the stray transition                                                       |
+| only the last frames differ                            | fill-mode or end state (`forwards` missing), or final value rounds differently             | set `animation-fill-mode: forwards` / `fill: "forwards"`                                              |
+| scroll trigger: clone starts earlier/later             | IntersectionObserver threshold / rootMargin differ                                         | match threshold to the reference's entry point in `track.json` (`y` where motion begins)              |
 
 ## When to stop
 
@@ -60,18 +60,19 @@ Canvas, WebGL, 3D (captured with `--clock virtual --gl`, see `references/webgl.m
 - Stop after 5 rounds without progress on a row, or when the remaining difference is outside your control (font licence, a shader or model the user may not copy, third-party embed, physics you approximated). Report the row, its last numbers, and the reason. Never relax thresholds silently; if you think the user would accept a looser bar, say which and why.
 - If the reference itself is inconsistent between captures (randomised content, A/B variants, network-dependent lazy loading), capture it with `--clock virtual` (same seed) first: that removes timing and randomness, and two captures come out identical. Whatever still differs (A/B variants, server-side randomness) is the noise floor; measure it by comparing the reference against itself before judging the clone.
 
-| Symptom (canvas) | Usual cause | Fix |
-|---|---|---|
-| same shapes, colours slightly off everywhere | colour management: `outputColorSpace`, texture colour space, tone mapping, three.js revision | copy the renderer settings from `gl.ts summary`; same revision |
-| edges harder or softer | `antialias`, pixel ratio, `premultipliedAlpha` | copy the context attributes and pixel ratio |
-| motion matches but looks steppier or smoother | render cadence (reference draws every other frame) or per-frame lag at a different rate | compare draws per frame in `gl.ts compare`; match cadence and `k` |
-| particles in different places, same density | different random order or seed | port the generator's call order, or verify with `--blur` |
-| channel missing in the clone | value baked into the shader, or a different uniform name | `--map ref=clone`, or expose it as a uniform |
+| Symptom (canvas)                              | Usual cause                                                                                  | Fix                                                               |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| same shapes, colours slightly off everywhere  | colour management: `outputColorSpace`, texture colour space, tone mapping, three.js revision | copy the renderer settings from `gl.ts summary`; same revision    |
+| edges harder or softer                        | `antialias`, pixel ratio, `premultipliedAlpha`                                               | copy the context attributes and pixel ratio                       |
+| motion matches but looks steppier or smoother | render cadence (reference draws every other frame) or per-frame lag at a different rate      | compare draws per frame in `gl.ts compare`; match cadence and `k` |
+| particles in different places, same density   | different random order or seed                                                               | port the generator's call order, or verify with `--blur`          |
+| channel missing in the clone                  | value baked into the shader, or a different uniform name                                     | `--map ref=clone`, or expose it as a uniform                      |
 
 ## Report block
 
 ```markdown
 ## Verification (round N of M)
+
 | element / property | timing err (start/end/dur) | easing (ref → clone) | mismatch mean / worst | result |
 | h1 translateY+opacity | +0.00 / −0.04 / −0.04 s | easeOutExpo 700 → easeOutExpo 700 | 0.3 % / 1.1 % | pass |
 Sheets: .reanimate/<name>/compare-N/sheets/compare-01.png …

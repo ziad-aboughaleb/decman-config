@@ -1,17 +1,6 @@
 [terminal]
-vt = 2
+vt = 1
 
 [default_session]
-command = """tuigreet \
-  --time \
-  --time-format '%a %d %b %H:%M' \
-  --asterisks \
-  --asterisks-char '•' \
-  --remember \
-  --remember-user-session \
-  --width 50 \
-  --window-padding 2 \
-  --prompt-padding 1 \
-  --theme 'border=darkgray;text=white;prompt=gray;time=gray;action=darkgray;button=white;container=black;input=white' \
-  --cmd 'uwsm start hyprland.desktop'"""
+command = "tuigreet --time --time-format '%a %d %b %H:%M' --asterisks --asterisks-char '*' --remember --remember-user-session --width 50 --window-padding 2 --prompt-padding 1 --sessions /usr/share/wayland-sessions --theme 'border=darkgray;text=white;prompt=gray;time=gray;action=darkgray;button=white;container=black;input=white' --background matrix --matrix-colors white,gray,darkgray --cmd 'uwsm start hyprland.desktop'"
 user = "greeter"

@@ -19,28 +19,28 @@ Material 3, Google's design system for Android, sometimes called Material You. C
 
 **Color roles.** Every component reads a role, never a hex value.
 
-| Role | Used for |
-|---|---|
-| `primary`, `onPrimary` | The one filled primary action, selected states |
-| `primaryContainer`, `onPrimaryContainer` | The FAB, a selected chip, the bright spot |
-| `secondaryContainer`, `onSecondaryContainer` | Tonal buttons, the active indicator in the navigation bar |
-| `tertiary`, `tertiaryContainer` | A second hue for contrast with primary, only where the content needs it |
-| `surface`, `onSurface`, `onSurfaceVariant` | The page, body text, secondary text |
-| `surfaceContainerLowest` to `surfaceContainerHighest` | Depth, by tone: cards, sheets, the navigation bar, menus |
-| `outline`, `outlineVariant` | Text field borders; dividers |
-| `error`, `onError`, `errorContainer` | Errors and destructive actions only |
+| Role                                                  | Used for                                                                |
+| ----------------------------------------------------- | ----------------------------------------------------------------------- |
+| `primary`, `onPrimary`                                | The one filled primary action, selected states                          |
+| `primaryContainer`, `onPrimaryContainer`              | The FAB, a selected chip, the bright spot                               |
+| `secondaryContainer`, `onSecondaryContainer`          | Tonal buttons, the active indicator in the navigation bar               |
+| `tertiary`, `tertiaryContainer`                       | A second hue for contrast with primary, only where the content needs it |
+| `surface`, `onSurface`, `onSurfaceVariant`            | The page, body text, secondary text                                     |
+| `surfaceContainerLowest` to `surfaceContainerHighest` | Depth, by tone: cards, sheets, the navigation bar, menus                |
+| `outline`, `outlineVariant`                           | Text field borders; dividers                                            |
+| `error`, `onError`, `errorContainer`                  | Errors and destructive actions only                                     |
 
 Generate the scheme from the seed with Material Theme Builder, which exports Compose, Views, Flutter, and CSS, or with `ColorScheme.fromSeed` in Flutter. Do not hand-pick the tones.
 
 **Type scale.** Sizes in sp, line heights in parentheses.
 
-| Role | Large | Medium | Small |
-|---|---|---|---|
-| Display | 57 (64) | 45 (52) | 36 (44) |
-| Headline | 32 (40) | 28 (36) | 24 (32) |
-| Title | 22 (28) | 16 (24), weight 500 | 14 (20), weight 500 |
-| Body | 16 (24) | 14 (20) | 12 (16) |
-| Label | 14 (20), weight 500 | 12 (16), weight 500 | 11 (16), weight 500 |
+| Role     | Large               | Medium              | Small               |
+| -------- | ------------------- | ------------------- | ------------------- |
+| Display  | 57 (64)             | 45 (52)             | 36 (44)             |
+| Headline | 32 (40)             | 28 (36)             | 24 (32)             |
+| Title    | 22 (28)             | 16 (24), weight 500 | 14 (20), weight 500 |
+| Body     | 16 (24)             | 14 (20)             | 12 (16)             |
+| Label    | 14 (20), weight 500 | 12 (16), weight 500 | 11 (16), weight 500 |
 
 **Shape.** Extra small 4dp (text fields, top corners), small 8dp (chips, menus), medium 12dp (cards), large 16dp (FAB, navigation drawer), extra large 28dp (dialogs, bottom sheet top corners), full (buttons, search bar, badges).
 
@@ -50,14 +50,14 @@ Generate the scheme from the seed with Material Theme Builder, which exports Com
 
 ## Components
 
-| Stack | Use |
-|---|---|
-| Jetpack Compose | `MaterialTheme(colorScheme, typography, shapes)`. `dynamicLightColorScheme` and `dynamicDarkColorScheme` on API 31 and later, the seeded scheme below that. `Scaffold`, `TopAppBar` with a scroll behavior, `NavigationBar` or `NavigationSuiteScaffold`, `Button` (the filled one), `FilledTonalButton`, `OutlinedButton`, `FloatingActionButton`, `ListItem`, `SearchBar`, `ModalBottomSheet`, `SnackbarHost`. |
-| Android Views | `Theme.Material3.DayNight` and its `NoActionBar` variant, `DynamicColors.applyToActivitiesIfAvailable`, `MaterialButton` styles, `BottomNavigationView` or `NavigationRailView`, `MaterialToolbar`. |
-| Flutter | `ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: brand))`; Material 3 is the default since Flutter 3.16. `NavigationBar`, `FilledButton`, `FilledButton.tonal`, `SegmentedButton`, `SearchBar`, `ListTile`, `showModalBottomSheet`. Wallpaper color needs the `dynamic_color` package; ask before adding it. |
-| React Native, Expo | `react-native-paper` 5 implements Material 3 if the project has it; ask before adding it. Without it, put the roles and type scale in the project's theme and use `Pressable` with `android_ripple`. |
-| Ionic, Capacitor | `mode="md"` on Android. Map the roles onto `--ion-color-primary` and friends, and the type scale onto the app's text classes. |
-| Web | The project's Material components if it has them. Otherwise the roles and type scale as CSS custom properties on the project's own components. |
+| Stack              | Use                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jetpack Compose    | `MaterialTheme(colorScheme, typography, shapes)`. `dynamicLightColorScheme` and `dynamicDarkColorScheme` on API 31 and later, the seeded scheme below that. `Scaffold`, `TopAppBar` with a scroll behavior, `NavigationBar` or `NavigationSuiteScaffold`, `Button` (the filled one), `FilledTonalButton`, `OutlinedButton`, `FloatingActionButton`, `ListItem`, `SearchBar`, `ModalBottomSheet`, `SnackbarHost`. |
+| Android Views      | `Theme.Material3.DayNight` and its `NoActionBar` variant, `DynamicColors.applyToActivitiesIfAvailable`, `MaterialButton` styles, `BottomNavigationView` or `NavigationRailView`, `MaterialToolbar`.                                                                                                                                                                                                              |
+| Flutter            | `ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: brand))`; Material 3 is the default since Flutter 3.16. `NavigationBar`, `FilledButton`, `FilledButton.tonal`, `SegmentedButton`, `SearchBar`, `ListTile`, `showModalBottomSheet`. Wallpaper color needs the `dynamic_color` package; ask before adding it.                                                                                              |
+| React Native, Expo | `react-native-paper` 5 implements Material 3 if the project has it; ask before adding it. Without it, put the roles and type scale in the project's theme and use `Pressable` with `android_ripple`.                                                                                                                                                                                                             |
+| Ionic, Capacitor   | `mode="md"` on Android. Map the roles onto `--ion-color-primary` and friends, and the type scale onto the app's text classes.                                                                                                                                                                                                                                                                                    |
+| Web                | The project's Material components if it has them. Otherwise the roles and type scale as CSS custom properties on the project's own components.                                                                                                                                                                                                                                                                   |
 
 ## Do
 

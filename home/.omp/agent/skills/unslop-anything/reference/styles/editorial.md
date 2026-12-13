@@ -19,13 +19,13 @@ Built like a good publication: a serif for headlines, a real type scale, text se
 
 **Color.** Sample values with contrast against the page. A warm paper tone is optional; plain white is fine.
 
-| Role | Light | Dark |
-|---|---|---|
-| Page | `#FBFAF7` | `#151412` |
-| Text | `#1C1B19`, 16.5:1 | `#E8E4DD`, 14.5:1 |
-| Secondary text (bylines, dates, captions) | `#5C5853`, 6.8:1 | `#A39E96`, 6.9:1 |
-| Rules | 1px in the secondary text color at low opacity | the same |
-| Accent | the brand | the brand, lightened if it fails 4.5:1 |
+| Role                                      | Light                                          | Dark                                   |
+| ----------------------------------------- | ---------------------------------------------- | -------------------------------------- |
+| Page                                      | `#FBFAF7`                                      | `#151412`                              |
+| Text                                      | `#1C1B19`, 16.5:1                              | `#E8E4DD`, 14.5:1                      |
+| Secondary text (bylines, dates, captions) | `#5C5853`, 6.8:1                               | `#A39E96`, 6.9:1                       |
+| Rules                                     | 1px in the secondary text color at low opacity | the same                               |
+| Accent                                    | the brand                                      | the brand, lightened if it fails 4.5:1 |
 
 **Type.** One ratio, about 1.25 to 1.33 between steps. Headlines in the serif at 1.1 to 1.2 line height. Body at 1.5 to 1.6.
 
@@ -38,15 +38,15 @@ Built like a good publication: a serif for headlines, a real type scale, text se
 
 ## Components
 
-| Stack | Use |
-|---|---|
-| Web | `<article>`, `<header>`, `<figure>` and `<figcaption>`, `<time datetime>`. Links underlined in body text. The table of contents as a real list of links. Prose styles scoped to the content column. |
-| SwiftUI, UIKit | `Font.system(.largeTitle, design: .serif)` for headlines, `Text` with the Body style for reading, a plain `List` or `ScrollView` for articles, `ShareLink` for sharing. |
-| Jetpack Compose | A `Typography` with `FontFamily.Serif` on the display and headline roles, `LazyColumn` for the feed, `Modifier.widthIn(max = ...)` to hold the measure on tablets. |
-| Android Views (XML) | A `Theme.Material3` child theme with the paper page color and neutral surfaces; `TextAppearance` styles with a serif `fontFamily` for headlines, body text in the platform sans at a comfortable size. |
-| Flutter | A `TextTheme` with the serif on display and headline styles, `ConstrainedBox` for the measure on wide screens. A bundled serif needs the user's yes. |
-| React Native, Expo | The brand serif if the app bundles one; otherwise `Platform.select({ ios: 'Georgia', android: 'serif' })` for headlines. `maxFontSizeMultiplier` left unset so text scales. |
-| Ionic, Capacitor | The roles as Ionic theme variables: `--ion-background-color`, `--ion-text-color`, `--ion-color-primary` for the brand, plus `--ion-background-color-step-*` and `--ion-text-color-step-*` for the neutral ramp; `ion-content` with a max width for the measure, headlines in the serif stack. |
+| Stack               | Use                                                                                                                                                                                                                                                                                           |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web                 | `<article>`, `<header>`, `<figure>` and `<figcaption>`, `<time datetime>`. Links underlined in body text. The table of contents as a real list of links. Prose styles scoped to the content column.                                                                                           |
+| SwiftUI, UIKit      | `Font.system(.largeTitle, design: .serif)` for headlines, `Text` with the Body style for reading, a plain `List` or `ScrollView` for articles, `ShareLink` for sharing.                                                                                                                       |
+| Jetpack Compose     | A `Typography` with `FontFamily.Serif` on the display and headline roles, `LazyColumn` for the feed, `Modifier.widthIn(max = ...)` to hold the measure on tablets.                                                                                                                            |
+| Android Views (XML) | A `Theme.Material3` child theme with the paper page color and neutral surfaces; `TextAppearance` styles with a serif `fontFamily` for headlines, body text in the platform sans at a comfortable size.                                                                                        |
+| Flutter             | A `TextTheme` with the serif on display and headline styles, `ConstrainedBox` for the measure on wide screens. A bundled serif needs the user's yes.                                                                                                                                          |
+| React Native, Expo  | The brand serif if the app bundles one; otherwise `Platform.select({ ios: 'Georgia', android: 'serif' })` for headlines. `maxFontSizeMultiplier` left unset so text scales.                                                                                                                   |
+| Ionic, Capacitor    | The roles as Ionic theme variables: `--ion-background-color`, `--ion-text-color`, `--ion-color-primary` for the brand, plus `--ion-background-color-step-*` and `--ion-text-color-step-*` for the neutral ramp; `ion-content` with a max width for the measure, headlines in the serif stack. |
 
 ## Do
 

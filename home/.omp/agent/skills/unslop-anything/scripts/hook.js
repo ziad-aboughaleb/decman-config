@@ -26,18 +26,33 @@ function projectRootFor(file) {
 }
 
 // Same files `detect` leaves out when it walks the project (issue #1367).
-function isSkipped(file, root, { SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR }) {
+function isSkipped(
+  file,
+  root,
+  { SKIP_DIRS, SKIP_FILE, TEST_FILE, TEST_FILE_NATIVE, TEST_DIR },
+) {
   const name = path.basename(file);
-  if (SKIP_FILE.test(name) || TEST_FILE.test(name) || TEST_FILE_NATIVE.test(name)) {
+  if (
+    SKIP_FILE.test(name) ||
+    TEST_FILE.test(name) ||
+    TEST_FILE_NATIVE.test(name)
+  ) {
     return true;
   }
 
-  const rel = path.relative(path.resolve(root), path.dirname(path.resolve(file)));
+  const rel = path.relative(
+    path.resolve(root),
+    path.dirname(path.resolve(file)),
+  );
   if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
     return false;
   }
 
-  return rel.split(path.sep).some((dir) => SKIP_DIRS.has(dir) || dir.startsWith(".") || TEST_DIR.test(dir));
+  return rel
+    .split(path.sep)
+    .some(
+      (dir) => SKIP_DIRS.has(dir) || dir.startsWith(".") || TEST_DIR.test(dir),
+    );
 }
 
 // Why the config that applies to file cannot be used, or null if it can. A
@@ -70,11 +85,20 @@ function findingKeys(file, findings) {
 function sessionState(sessionId) {
   if (typeof sessionId !== "string" || !sessionId) return null;
   const dir = path.join(os.tmpdir(), "unslop-anything-hook");
-  const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
+  const statePath = path.join(
+    dir,
+    crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) +
+      ".json",
+  );
   let files = {};
   try {
     const parsed = JSON.parse(fs.readFileSync(statePath, "utf8"));
-    if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
+    if (
+      parsed &&
+      typeof parsed.files === "object" &&
+      !Array.isArray(parsed.files)
+    )
+      files = parsed.files;
   } catch {}
   return {
     before: (file) => new Set(Array.isArray(files[file]) ? files[file] : []),
@@ -111,7 +135,12 @@ function run() {
     const problem = configProblem(file, detect);
     if (!problem) return finish();
     const context = `unslop-anything could not check ${name}: ${problem}. Fix the file to turn the check back on.`;
-    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+    return finish({
+      hookSpecificOutput: {
+        hookEventName: "PostToolUse",
+        additionalContext: context,
+      },
+    });
   }
   const state = sessionState(payload.session_id);
   const absolute = path.resolve(file);
@@ -124,13 +153,33 @@ function run() {
   const total = `${findings.length} finding${findings.length === 1 ? "" : "s"}`;
   if (!fresh.length) {
     const context = `unslop-anything checked ${name} after the edit: ${total}, all reported earlier in this session.`;
-    return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+    return finish({
+      hookSpecificOutput: {
+        hookEventName: "PostToolUse",
+        additionalContext: context,
+      },
+    });
   }
-  const shown = fresh.slice(0, 10).map((f) => `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`);
-  const more = fresh.length > 10 ? `\n(${fresh.length - 10} more: run the detector on the file to see them.)` : "";
-  const left = repeated ? `\n(${repeated} reported earlier in this session ${repeated === 1 ? "is" : "are"} left out.)` : "";
+  const shown = fresh
+    .slice(0, 10)
+    .map(
+      (f) =>
+        `- line ${f.line}, ${f.rule} (${f.severity}): ${f.message} Fix: ${f.fix}`,
+    );
+  const more =
+    fresh.length > 10
+      ? `\n(${fresh.length - 10} more: run the detector on the file to see them.)`
+      : "";
+  const left = repeated
+    ? `\n(${repeated} reported earlier in this session ${repeated === 1 ? "is" : "are"} left out.)`
+    : "";
   const context = `unslop-anything checked ${name} after the edit: ${total}${repeated ? `, ${fresh.length} new` : ""}.\n${shown.join("\n")}${more}${left}\nEach is a lead, not a verdict: confirm it in context, fix it now, or silence a false positive with an unslop-anything-ignore comment naming the rule.`;
-  return finish({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: context } });
+  return finish({
+    hookSpecificOutput: {
+      hookEventName: "PostToolUse",
+      additionalContext: context,
+    },
+  });
 }
 
 try {

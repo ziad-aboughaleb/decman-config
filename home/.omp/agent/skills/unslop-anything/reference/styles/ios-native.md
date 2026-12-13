@@ -18,25 +18,25 @@ Apple's Human Interface Guidelines, applied all the way down: system type, seman
 
 **Color.** Semantic colors only, so dark mode and Increase Contrast work for free.
 
-| Role | SwiftUI and UIKit |
-|---|---|
-| Text, secondary, tertiary | `.primary`, `.secondary`; `label`, `secondaryLabel`, `tertiaryLabel` |
-| Page | `systemBackground`, or `systemGroupedBackground` behind grouped lists |
-| Grouped rows | `secondarySystemGroupedBackground` |
-| Dividers | `separator` |
-| Interactive | the tint |
-| Destructive | `.red` through the destructive role, not a custom red |
+| Role                      | SwiftUI and UIKit                                                     |
+| ------------------------- | --------------------------------------------------------------------- |
+| Text, secondary, tertiary | `.primary`, `.secondary`; `label`, `secondaryLabel`, `tertiaryLabel`  |
+| Page                      | `systemBackground`, or `systemGroupedBackground` behind grouped lists |
+| Grouped rows              | `secondarySystemGroupedBackground`                                    |
+| Dividers                  | `separator`                                                           |
+| Interactive               | the tint                                                              |
+| Destructive               | `.red` through the destructive role, not a custom red                 |
 
 **Type.** Dynamic Type text styles. Sizes in points at the default Large setting.
 
-| Style | Size | Style | Size |
-|---|---|---|---|
-| Large Title | 34 | Body | 17 |
-| Title 1 | 28 | Callout | 16 |
-| Title 2 | 22 | Subheadline | 15 |
-| Title 3 | 20 | Footnote | 13 |
-| Headline | 17, semibold | Caption 1 | 12 |
-| | | Caption 2 | 11 |
+| Style       | Size         | Style       | Size |
+| ----------- | ------------ | ----------- | ---- |
+| Large Title | 34           | Body        | 17   |
+| Title 1     | 28           | Callout     | 16   |
+| Title 2     | 22           | Subheadline | 15   |
+| Title 3     | 20           | Footnote    | 13   |
+| Headline    | 17, semibold | Caption 1   | 12   |
+|             |              | Caption 2   | 11   |
 
 **Shape.** Let system containers set their own radius. A custom container uses a continuous corner (`RoundedRectangle(cornerRadius:style: .continuous)`, `layer.cornerCurve = .continuous`), and an inner radius equals the outer radius minus the padding.
 
@@ -46,13 +46,13 @@ Apple's Human Interface Guidelines, applied all the way down: system type, seman
 
 ## Components
 
-| Stack | Use |
-|---|---|
-| SwiftUI | `NavigationStack` with `.navigationTitle` and large titles at the top level, `TabView`, `List` with `.listStyle(.insetGrouped)` for settings-shaped content, `.swipeActions`, `.refreshable`, `.searchable`, `.sheet` with `.presentationDetents`, `Menu`, `.contextMenu`, `.confirmationDialog`, `ContentUnavailableView`, `Label` with SF Symbols, `.sensoryFeedback`. |
-| UIKit | `UINavigationController` with `prefersLargeTitles`, `UITabBarController`, `UICollectionView` with list configurations (`.insetGrouped`), `UIContextMenuInteraction`, `UISheetPresentationController`, `UIMenu`, `UIContentUnavailableConfiguration`. |
-| Flutter | `CupertinoApp` or Cupertino widgets on iOS: `CupertinoTabScaffold`, `CupertinoSliverNavigationBar` for large titles, `CupertinoListSection.insetGrouped`, `CupertinoPageRoute`, and `.adaptive` constructors (`Switch.adaptive`, `Slider.adaptive`). |
-| React Native, Expo | The native stack with `headerLargeTitle`, native tabs where the project's navigation supports them, `PlatformColor('label')` and friends for semantic colors, SF Symbols through `expo-symbols` if the project has it, `ActionSheetIOS` for choices. |
-| Ionic, Capacitor | `mode="ios"`, `ion-list` with `inset="true"`, `ion-modal` with breakpoints, the large title header (`collapse="condense"`). |
+| Stack              | Use                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SwiftUI            | `NavigationStack` with `.navigationTitle` and large titles at the top level, `TabView`, `List` with `.listStyle(.insetGrouped)` for settings-shaped content, `.swipeActions`, `.refreshable`, `.searchable`, `.sheet` with `.presentationDetents`, `Menu`, `.contextMenu`, `.confirmationDialog`, `ContentUnavailableView`, `Label` with SF Symbols, `.sensoryFeedback`. |
+| UIKit              | `UINavigationController` with `prefersLargeTitles`, `UITabBarController`, `UICollectionView` with list configurations (`.insetGrouped`), `UIContextMenuInteraction`, `UISheetPresentationController`, `UIMenu`, `UIContentUnavailableConfiguration`.                                                                                                                     |
+| Flutter            | `CupertinoApp` or Cupertino widgets on iOS: `CupertinoTabScaffold`, `CupertinoSliverNavigationBar` for large titles, `CupertinoListSection.insetGrouped`, `CupertinoPageRoute`, and `.adaptive` constructors (`Switch.adaptive`, `Slider.adaptive`).                                                                                                                     |
+| React Native, Expo | The native stack with `headerLargeTitle`, native tabs where the project's navigation supports them, `PlatformColor('label')` and friends for semantic colors, SF Symbols through `expo-symbols` if the project has it, `ActionSheetIOS` for choices.                                                                                                                     |
+| Ionic, Capacitor   | `mode="ios"`, `ion-list` with `inset="true"`, `ion-modal` with breakpoints, the large title header (`collapse="condense"`).                                                                                                                                                                                                                                              |
 
 ## Do
 

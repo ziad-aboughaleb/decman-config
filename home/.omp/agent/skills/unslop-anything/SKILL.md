@@ -14,14 +14,14 @@ Users don't leave over a purple gradient. They leave over a slow list, a moved b
 
 ## Commands
 
-| Command | What it does | Stops after |
-|---|---|---|
-| `review [screens]` | Full diagnosis with scores. Default for "review", "audit", "critique", "check". | The report |
-| `treat [screens]` | Diagnose, agree a direction, fix, verify. Default for "fix", "unslop", "polish", "make it native", "redesign". | Verified fixes, before and after |
+| Command                  | What it does                                                                                                                                                                                                                | Stops after                                   |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `review [screens]`       | Full diagnosis with scores. Default for "review", "audit", "critique", "check".                                                                                                                                             | The report                                    |
+| `treat [screens]`        | Diagnose, agree a direction, fix, verify. Default for "fix", "unslop", "polish", "make it native", "redesign".                                                                                                              | Verified fixes, before and after              |
 | `style <name> [screens]` | `treat` with a ready-made design system: `material-you`, `ios-native`, `monochrome`, or `editorial`. With no name, lists the styles and asks which one. Default for "make it Material", "make it look like iOS", "restyle". | Verified fixes in the style, before and after |
-| `scan [path]` | Run the detector only and triage its hits into the report format. Fast, code only. | The triaged list |
-| `chart` | Write or refresh `.unslop-anything/chart.md`, the project's standing context. | The chart |
-| `follow-up [screens]` | Re-review the screens from the last visit and compare scores. | The comparison |
+| `scan [path]`            | Run the detector only and triage its hits into the report format. Fast, code only.                                                                                                                                          | The triaged list                              |
+| `chart`                  | Write or refresh `.unslop-anything/chart.md`, the project's standing context.                                                                                                                                               | The chart                                     |
+| `follow-up [screens]`    | Re-review the screens from the last visit and compare scores.                                                                                                                                                               | The comparison                                |
 
 A style name on its own (`/unslop-anything monochrome`) means `style monochrome`. With no command and no clear intent, ask which one in a single line. With a clear intent, pick the command and say which one you picked.
 

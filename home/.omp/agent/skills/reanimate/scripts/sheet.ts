@@ -6,7 +6,16 @@
 import { chromium } from "playwright";
 import { join, basename } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
-import { abs, ensureDir, listFrames, num, pad, parseArgs, readJson, usage } from "./lib.ts";
+import {
+  abs,
+  ensureDir,
+  listFrames,
+  num,
+  pad,
+  parseArgs,
+  readJson,
+  usage,
+} from "./lib.ts";
 
 const HELP = `
 sheet.ts — labelled contact sheets.
@@ -30,13 +39,17 @@ const out = ensureDir(abs(String(a.out)));
 // frames.ts writes frames.json beside the frames, capture.ts one level up
 function fpsOf(dir: string, fallback: number) {
   for (const j of [join(dir, "frames.json"), join(dir, "..", "frames.json")]) {
-    if (existsSync(j)) { const m = readJson(j); if (m.fps) return Number(m.fps); }
+    if (existsSync(j)) {
+      const m = readJson(j);
+      if (m.fps) return Number(m.fps);
+    }
   }
   return fallback;
 }
 const label = (i: number, fps: number) => `#${i}  ${(i / fps).toFixed(2)}s`;
 // data URIs: a page built with setContent has no file:// access
-const fileUrl = (p: string) => "data:image/png;base64," + readFileSync(p).toString("base64");
+const fileUrl = (p: string) =>
+  "data:image/png;base64," + readFileSync(p).toString("base64");
 
 type Sheet = { html: string; name: string };
 const sheets: Sheet[] = [];
@@ -50,46 +63,75 @@ if (mode === "filmstrip") {
   if (!a.frames) usage(HELP);
   const dir = abs(String(a.frames));
   const fps = num(a.fps, fpsOf(dir, 25));
-  const every = num(a.every, 1), cols = num(a.cols, 6), per = num(a["per-sheet"], 24), width = num(a.width, 240);
+  const every = num(a.every, 1),
+    cols = num(a.cols, 6),
+    per = num(a["per-sheet"], 24),
+    width = num(a.width, 240);
   let frames = listFrames(dir).map((p, i) => ({ p, i }));
-  const from = num(a.from, 0), to = num(a.to, frames.length - 1);
-  frames = frames.filter((f) => f.i >= from && f.i <= to && (f.i - from) % every === 0);
+  const from = num(a.from, 0),
+    to = num(a.to, frames.length - 1);
+  frames = frames.filter(
+    (f) => f.i >= from && f.i <= to && (f.i - from) % every === 0,
+  );
   for (let s = 0; s * per < frames.length; s++) {
     const chunk = frames.slice(s * per, (s + 1) * per);
-    const cells = chunk.map((f) => `<div class="cell"><img src="${fileUrl(f.p)}" style="width:${width}px"><div class="cap">${label(f.i, fps)}</div></div>`).join("");
-    sheets.push({ name: `sheet-${String(s + 1).padStart(2, "0")}.png`, html: `<style>${css}</style><p class="hdr">${basename(dir)} · frames ${chunk[0].i}–${chunk[chunk.length - 1].i} · ${fps} fps</p><div class="grid" style="grid-template-columns:repeat(${cols},max-content)">${cells}</div>` });
+    const cells = chunk
+      .map(
+        (f) =>
+          `<div class="cell"><img src="${fileUrl(f.p)}" style="width:${width}px"><div class="cap">${label(f.i, fps)}</div></div>`,
+      )
+      .join("");
+    sheets.push({
+      name: `sheet-${String(s + 1).padStart(2, "0")}.png`,
+      html: `<style>${css}</style><p class="hdr">${basename(dir)} · frames ${chunk[0].i}–${chunk[chunk.length - 1].i} · ${fps} fps</p><div class="grid" style="grid-template-columns:repeat(${cols},max-content)">${cells}</div>`,
+    });
   }
 } else if (mode === "compare") {
   if (!a.ref || !a.clone) usage(HELP);
-  const refDir = abs(String(a.ref)), cloneDir = abs(String(a.clone));
+  const refDir = abs(String(a.ref)),
+    cloneDir = abs(String(a.clone));
   const diffDir = a.diff ? abs(String(a.diff)) : undefined;
   const fps = num(a.fps, fpsOf(refDir, 25));
-  const every = num(a.every, 1), per = num(a["per-sheet"], 8), width = num(a.width, 420), offset = num(a.offset, 0);
-  const ref = listFrames(refDir), clone = listFrames(cloneDir);
+  const every = num(a.every, 1),
+    per = num(a["per-sheet"], 8),
+    width = num(a.width, 420),
+    offset = num(a.offset, 0);
+  const ref = listFrames(refDir),
+    clone = listFrames(cloneDir);
   const hasDiffs = !!diffDir && listFrames(diffDir).length > 0;
   let report: any = null;
-  if (diffDir && existsSync(join(diffDir, "..", "report.json"))) report = readJson(join(diffDir, "..", "report.json"));
+  if (diffDir && existsSync(join(diffDir, "..", "report.json")))
+    report = readJson(join(diffDir, "..", "report.json"));
   const n = Math.min(ref.length, clone.length - Math.max(0, offset));
   const idx: number[] = [];
-  const from = num(a.from, Math.max(0, -offset)), to = num(a.to, n - 1);
+  const from = num(a.from, Math.max(0, -offset)),
+    to = num(a.to, n - 1);
   for (let i = from; i <= to && i < n; i += every) idx.push(i);
   const ncol = hasDiffs ? 3 : 2;
   for (let s = 0; s * per < idx.length; s++) {
     const chunk = idx.slice(s * per, (s + 1) * per);
-    const rows = chunk.map((i) => {
-      const c = clone[i + offset];
-      // compare.ts names each diff after its reference frame and skips frames without a clone frame
-      const d = hasDiffs ? join(diffDir!, `${pad(i)}.png`) : undefined;
-      const mm = report?.frameDetails?.[i]?.mismatch ?? undefined;
-      const cap = `${label(i, fps)}${mm !== undefined ? ` · mismatch ${(mm * 100).toFixed(1)}%` : ""}`;
-      return `<div class="cap">${cap}</div><div class="row" style="grid-template-columns:repeat(${ncol},${width}px)"><img src="${fileUrl(ref[i])}" style="width:${width}px"><img src="${c ? fileUrl(c) : ""}" style="width:${width}px">${d && existsSync(d) ? `<img src="${fileUrl(d)}" style="width:${width}px">` : ""}</div>`;
-    }).join("");
-    sheets.push({ name: `compare-${String(s + 1).padStart(2, "0")}.png`, html: `<style>${css}</style><p class="hdr">reference vs clone${hasDiffs ? " vs diff" : ""} · ${fps} fps · clone offset ${offset}</p><div class="colhdr" style="grid-template-columns:repeat(${ncol},${width}px)"><div>reference</div><div>clone</div>${hasDiffs ? "<div>diff (red = differs)</div>" : ""}</div>${rows}` });
+    const rows = chunk
+      .map((i) => {
+        const c = clone[i + offset];
+        // compare.ts names each diff after its reference frame and skips frames without a clone frame
+        const d = hasDiffs ? join(diffDir!, `${pad(i)}.png`) : undefined;
+        const mm = report?.frameDetails?.[i]?.mismatch ?? undefined;
+        const cap = `${label(i, fps)}${mm !== undefined ? ` · mismatch ${(mm * 100).toFixed(1)}%` : ""}`;
+        return `<div class="cap">${cap}</div><div class="row" style="grid-template-columns:repeat(${ncol},${width}px)"><img src="${fileUrl(ref[i])}" style="width:${width}px"><img src="${c ? fileUrl(c) : ""}" style="width:${width}px">${d && existsSync(d) ? `<img src="${fileUrl(d)}" style="width:${width}px">` : ""}</div>`;
+      })
+      .join("");
+    sheets.push({
+      name: `compare-${String(s + 1).padStart(2, "0")}.png`,
+      html: `<style>${css}</style><p class="hdr">reference vs clone${hasDiffs ? " vs diff" : ""} · ${fps} fps · clone offset ${offset}</p><div class="colhdr" style="grid-template-columns:repeat(${ncol},${width}px)"><div>reference</div><div>clone</div>${hasDiffs ? "<div>diff (red = differs)</div>" : ""}</div>${rows}`,
+    });
   }
 } else usage(HELP);
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
+const page = await browser.newPage({
+  viewport: { width: 1600, height: 900 },
+  deviceScaleFactor: 1,
+});
 const paths: string[] = [];
 for (const s of sheets) {
   await page.setContent(s.html, { waitUntil: "load" });

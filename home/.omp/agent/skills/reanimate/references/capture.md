@@ -14,17 +14,17 @@ Find the selector first: `capture.ts --no-video --selector body` dumps `inspect.
 
 Triggers:
 
-| Motion starts when… | `--trigger` | Notes |
-|---|---|---|
-| the page loads | `load` | window starts at navigation; nothing else is needed |
-| the section scrolls into view | `scroll` | starts just below the fold and wheels the section in over `--scroll-ms` in `--scroll-steps` steps; same values on the clone |
-| the page reaches a scroll position | `scroll --scroll-to 1800` | scroll-linked (parallax, pinned) motion; compare by `scrollY` in `track.json` |
-| the pointer enters an element | `hover --target ".card"` | `--selector` is the crop, `--target` the element hovered; `--hover-at 0.2,0.8` picks the spot |
-| the pointer leaves (hover-out) | `leave --pre-hover ".card"` | hovers first for `--pre-hover-ms`, then moves to `--leave-to` |
-| something follows the pointer (glow, tilt, spotlight) | `move --target ".card" --path "0.1,0.1;0.9,0.1;0.9,0.9"` | `--path-ms` per leg; same path on the clone |
-| something is dragged (globe, carousel, slider, inertia/fling) | `drag --target ".globe" --path "0.3,0.5;0.7,0.5"` | button down at the first point, glide each leg in `--path-ms`, released while moving so fling velocity is non-zero |
-| something is clicked (menu, tab, accordion, toggle) | `click --target "button[aria-label=Menu]"` | add `--pre-js` to reach the state before the click |
-| never, it loops (marquee, idle loader, background) | `none` | capture 2 to 3 loop periods and measure the period from the activity curve |
+| Motion starts when…                                           | `--trigger`                                              | Notes                                                                                                                       |
+| ------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| the page loads                                                | `load`                                                   | window starts at navigation; nothing else is needed                                                                         |
+| the section scrolls into view                                 | `scroll`                                                 | starts just below the fold and wheels the section in over `--scroll-ms` in `--scroll-steps` steps; same values on the clone |
+| the page reaches a scroll position                            | `scroll --scroll-to 1800`                                | scroll-linked (parallax, pinned) motion; compare by `scrollY` in `track.json`                                               |
+| the pointer enters an element                                 | `hover --target ".card"`                                 | `--selector` is the crop, `--target` the element hovered; `--hover-at 0.2,0.8` picks the spot                               |
+| the pointer leaves (hover-out)                                | `leave --pre-hover ".card"`                              | hovers first for `--pre-hover-ms`, then moves to `--leave-to`                                                               |
+| something follows the pointer (glow, tilt, spotlight)         | `move --target ".card" --path "0.1,0.1;0.9,0.1;0.9,0.9"` | `--path-ms` per leg; same path on the clone                                                                                 |
+| something is dragged (globe, carousel, slider, inertia/fling) | `drag --target ".globe" --path "0.3,0.5;0.7,0.5"`        | button down at the first point, glide each leg in `--path-ms`, released while moving so fling velocity is non-zero          |
+| something is clicked (menu, tab, accordion, toggle)           | `click --target "button[aria-label=Menu]"`               | add `--pre-js` to reach the state before the click                                                                          |
+| never, it loops (marquee, idle loader, background)            | `none`                                                   | capture 2 to 3 loop periods and measure the period from the activity curve                                                  |
 
 Useful options:
 
@@ -38,17 +38,17 @@ Useful options:
 
 What you get and what each is for:
 
-| File | Use |
-|---|---|
-| `inspect.json › animations` | every CSS animation, transition and Web Animations API animation that ran under the target: `timing.duration/delay/easing`, keyframes with per-keyframe easing. When present this is the spec; copy numbers from here. |
-| `inspect.json › keyframes` | `@keyframes` rules found in reachable stylesheets (cross-origin sheets are listed as unreadable). |
-| `inspect.json › nodes` | rect and the motion-relevant computed styles of up to 150 nodes under the target: fonts, colours, radii, shadows, overflow, transforms. The static side of the spec. |
-| `inspect.json › libs` | gsap, framer-motion, lottie, webgl, lenis, webflow, scroll-driven CSS… tells you where the motion is defined and which capture limits apply. |
-| `inspect.json › canvases` | every canvas with its context type (`webgl2`, `2d`, `webgpu`), drawing-buffer size and CSS box. |
-| `track.json` | one sample per animation frame (≈16 ms) per tracked selector: `x y w h opacity transform`. Feed it to `easing.ts`. |
-| `frames/` + `frames.json` | the pictures; `triggerFrame` is where t=0 of the motion sits. |
-| `gl/`, `gl-track.json`, `three/` (`--gl`) | shaders, programs, draw calls, passes, textures, scene graphs and every animated uniform or scene value as a channel; `bun gl.ts summary <out>` reads it. See `references/webgl.md`. |
-| `assets/` (`--assets`) | the page's models, scene files, shader files, sampled textures and scripts. |
+| File                                      | Use                                                                                                                                                                                                                    |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inspect.json › animations`               | every CSS animation, transition and Web Animations API animation that ran under the target: `timing.duration/delay/easing`, keyframes with per-keyframe easing. When present this is the spec; copy numbers from here. |
+| `inspect.json › keyframes`                | `@keyframes` rules found in reachable stylesheets (cross-origin sheets are listed as unreadable).                                                                                                                      |
+| `inspect.json › nodes`                    | rect and the motion-relevant computed styles of up to 150 nodes under the target: fonts, colours, radii, shadows, overflow, transforms. The static side of the spec.                                                   |
+| `inspect.json › libs`                     | gsap, framer-motion, lottie, webgl, lenis, webflow, scroll-driven CSS… tells you where the motion is defined and which capture limits apply.                                                                           |
+| `inspect.json › canvases`                 | every canvas with its context type (`webgl2`, `2d`, `webgpu`), drawing-buffer size and CSS box.                                                                                                                        |
+| `track.json`                              | one sample per animation frame (≈16 ms) per tracked selector: `x y w h opacity transform`. Feed it to `easing.ts`.                                                                                                     |
+| `frames/` + `frames.json`                 | the pictures; `triggerFrame` is where t=0 of the motion sits.                                                                                                                                                          |
+| `gl/`, `gl-track.json`, `three/` (`--gl`) | shaders, programs, draw calls, passes, textures, scene graphs and every animated uniform or scene value as a channel; `bun gl.ts summary <out>` reads it. See `references/webgl.md`.                                   |
+| `assets/` (`--assets`)                    | the page's models, scene files, shader files, sampled textures and scripts.                                                                                                                                            |
 
 ## Canvas, WebGL and 3D
 

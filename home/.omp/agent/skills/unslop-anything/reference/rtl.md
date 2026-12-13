@@ -12,16 +12,16 @@ The idea of a separate right-to-left guide comes from [Unslop](https://github.co
 
 ## Logical sides, not left and right [`rtl-physical`]
 
-| Physical | Logical |
-|---|---|
-| `margin-left`, `padding-right` | `margin-inline-start`, `padding-inline-end` |
-| `left: 0`, `right: 0` | `inset-inline-start: 0`, `inset-inline-end: 0` |
-| `text-align: left` | `text-align: start` |
-| `border-left`, `border-top-left-radius` | `border-inline-start`, `border-start-start-radius` |
+| Physical                                                    | Logical                                              |
+| ----------------------------------------------------------- | ---------------------------------------------------- |
+| `margin-left`, `padding-right`                              | `margin-inline-start`, `padding-inline-end`          |
+| `left: 0`, `right: 0`                                       | `inset-inline-start: 0`, `inset-inline-end: 0`       |
+| `text-align: left`                                          | `text-align: start`                                  |
+| `border-left`, `border-top-left-radius`                     | `border-inline-start`, `border-start-start-radius`   |
 | Tailwind `ml-4 pr-2 left-0 text-left rounded-l-lg border-l` | `ms-4 pe-2 start-0 text-start rounded-s-lg border-s` |
-| SwiftUI `.padding(.left)` | `.padding(.leading)` |
-| Compose `Modifier.padding(start = 8.dp)` | already logical; avoid `absolutePadding` |
-| Flutter `EdgeInsets.only(left: 8)` | `EdgeInsetsDirectional.only(start: 8)` |
+| SwiftUI `.padding(.left)`                                   | `.padding(.leading)`                                 |
+| Compose `Modifier.padding(start = 8.dp)`                    | already logical; avoid `absolutePadding`             |
+| Flutter `EdgeInsets.only(left: 8)`                          | `EdgeInsetsDirectional.only(start: 8)`               |
 
 When a value must differ by direction, use the `rtl:` and `ltr:` variants or `:dir(rtl)`, not a second stylesheet.
 

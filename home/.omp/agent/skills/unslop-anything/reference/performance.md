@@ -16,6 +16,7 @@ Simulators and debug builds are not evidence of speed. Say which one produced th
 These are leads. Report them under Noticeable with "suspected", not as measured problems.
 
 **Lists**
+
 - Items mapped inside a plain scroll container instead of a virtualized list [`unvirtualized-list`]
 - React Native `FlatList` without `keyExtractor`, with inline `renderItem` closures re-created every render, or with `getItemLayout` missing on fixed-height rows; FlashList without `estimatedItemSize` on older versions
 - SwiftUI `List` or `ForEach` over a collection without stable identity (`id: \.self` on mutable values)
@@ -23,19 +24,23 @@ These are leads. Report them under Noticeable with "suspected", not as measured 
 - Flutter `ListView(children:)` with many children instead of `ListView.builder`
 
 **The main thread**
+
 - JSON parsing, sorting, filtering, or image processing in a render, `body`, composable, or `build` method
 - Synchronous storage reads (`AsyncStorage` in a loop, `UserDefaults` of large blobs, `SharedPreferences` commit on the main thread)
 - Network or database calls started from view construction instead of a task or effect
 
 **Images**
+
 - Full-size remote images shown as thumbnails with no resizing or caching library already in the project
 - Large images bundled as PNG where the platform asset catalog or vector would do
 
 **Startup**
+
 - Every SDK initialized before the first frame
 - Fonts, remote config, and analytics blocking the first screen
 
 **Web**
+
 - `<img>` without `width` and `height` or an aspect ratio, so the page jumps as images load
 - Hero images not preloaded, or every image loaded eagerly
 - Web fonts blocking text with no `font-display`, or four families and weights where one would do
@@ -43,6 +48,7 @@ These are leads. Report them under Noticeable with "suspected", not as measured 
 - Layout read and written in the same frame inside scroll handlers
 
 **Animation**
+
 - JS-driven animations on React Native where the native driver or Reanimated is available
 - Layout animations on every list row
 
@@ -50,14 +56,14 @@ These are leads. Report them under Noticeable with "suspected", not as measured 
 
 Only when the user wants it and you can run the app. Use release or profile builds on a physical device where possible.
 
-| Stack | Tool | What to read |
-|---|---|---|
-| SwiftUI, UIKit | Instruments: Time Profiler, Hangs, SwiftUI template | Hangs over 250 ms, view body counts, main-thread time during scroll |
-| Compose, Android Views | Android Studio Profiler, Macrobenchmark, `adb shell dumpsys gfxinfo <package>` | Janky frames percentage, startup time, recomposition counts in Layout Inspector |
-| React Native, Expo | Perf Monitor, React DevTools profiler, Flashlight on Android | JS and UI thread FPS while scrolling, commit durations |
-| Flutter | DevTools Performance view in profile mode | Frame build and raster times over 16 ms, shader jank |
-| Ionic, Capacitor | Safari Web Inspector or Chrome DevTools against the device WebView | Long tasks, layout shifts, scroll FPS |
-| Web | Lighthouse in a production build, the DevTools Performance panel with CPU throttling, field data from the Chrome UX Report when the site has traffic | LCP, INP, and CLS; long tasks over 50 ms; bundle size per route |
+| Stack                  | Tool                                                                                                                                                 | What to read                                                                    |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| SwiftUI, UIKit         | Instruments: Time Profiler, Hangs, SwiftUI template                                                                                                  | Hangs over 250 ms, view body counts, main-thread time during scroll             |
+| Compose, Android Views | Android Studio Profiler, Macrobenchmark, `adb shell dumpsys gfxinfo <package>`                                                                       | Janky frames percentage, startup time, recomposition counts in Layout Inspector |
+| React Native, Expo     | Perf Monitor, React DevTools profiler, Flashlight on Android                                                                                         | JS and UI thread FPS while scrolling, commit durations                          |
+| Flutter                | DevTools Performance view in profile mode                                                                                                            | Frame build and raster times over 16 ms, shader jank                            |
+| Ionic, Capacitor       | Safari Web Inspector or Chrome DevTools against the device WebView                                                                                   | Long tasks, layout shifts, scroll FPS                                           |
+| Web                    | Lighthouse in a production build, the DevTools Performance panel with CPU throttling, field data from the Chrome UX Report when the site has traffic | LCP, INP, and CLS; long tasks over 50 ms; bundle size per route                 |
 
 ## What to write
 

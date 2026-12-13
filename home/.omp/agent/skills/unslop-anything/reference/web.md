@@ -67,18 +67,18 @@ The calm generated look on the web is specific enough to name: Inter [`default-f
 
 Prefer the platform to a custom imitation.
 
-| Need | Use |
-|---|---|
-| Actions and links | `<button>`, `<a href>` |
-| Dialogs | `<dialog>` with `showModal()`, or the project's accessible dialog component |
-| Menus and popovers | the `popover` attribute, or the project's menu component with arrow-key support |
-| Disclosure | `<details>` and `<summary>` |
-| Choices | `<select>`, radio groups, checkboxes; `<input type="date">` and friends before a custom picker |
-| Page changes | real routes and links; View Transitions for continuity |
-| Layout | CSS grid with `minmax(0, 1fr)`, `clamp()` for type, container queries for components |
-| Theming | CSS custom properties at `:root`, `prefers-color-scheme`, `color-scheme` |
-| Motion | `transform` and `opacity`, named transition properties, `prefers-reduced-motion` |
-| Browser surfaces | theme `::selection`, `accent-color`, `caret-color`, scrollbar colors, and focus rings from the palette |
+| Need               | Use                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| Actions and links  | `<button>`, `<a href>`                                                                                 |
+| Dialogs            | `<dialog>` with `showModal()`, or the project's accessible dialog component                            |
+| Menus and popovers | the `popover` attribute, or the project's menu component with arrow-key support                        |
+| Disclosure         | `<details>` and `<summary>`                                                                            |
+| Choices            | `<select>`, radio groups, checkboxes; `<input type="date">` and friends before a custom picker         |
+| Page changes       | real routes and links; View Transitions for continuity                                                 |
+| Layout             | CSS grid with `minmax(0, 1fr)`, `clamp()` for type, container queries for components                   |
+| Theming            | CSS custom properties at `:root`, `prefers-color-scheme`, `color-scheme`                               |
+| Motion             | `transform` and `opacity`, named transition properties, `prefers-reduced-motion`                       |
+| Browser surfaces   | theme `::selection`, `accent-color`, `caret-color`, scrollbar colors, and focus rings from the palette |
 
 ## Checking it
 

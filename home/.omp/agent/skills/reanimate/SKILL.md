@@ -11,11 +11,11 @@ Rebuild what the user points at so that it moves the way the reference moves, pr
 
 Pick the fidelity level from the user's words and state it in the first message; it decides what you verify.
 
-| Level | When | Must match | May differ |
-|---|---|---|---|
-| **motion-faithful** (default) | "clone this animation", "make ours feel like theirs", "same hero as X but our copy" | trigger, sequence and order, stagger, timing of every step (±80 ms), easing family, direction and distance of movement relative to the element size, layout proportions | copy, colours, fonts, images, brand details |
-| **pixel-faithful** | "match it exactly", "pixel-perfect", "details should match", "1:1" | everything above plus fonts, sizes, colours, spacing, radii, shadows, assets; mean frame mismatch ≤ 2 % | nothing the user did not ask to change |
-| **mixed** | "clone X and add Y", "like theirs but with our pricing tiers" | the cloned parts at one of the levels above | the additions, which you describe and show but verify only for not breaking the cloned motion |
+| Level                         | When                                                                                | Must match                                                                                                                                                              | May differ                                                                                    |
+| ----------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **motion-faithful** (default) | "clone this animation", "make ours feel like theirs", "same hero as X but our copy" | trigger, sequence and order, stagger, timing of every step (±80 ms), easing family, direction and distance of movement relative to the element size, layout proportions | copy, colours, fonts, images, brand details                                                   |
+| **pixel-faithful**            | "match it exactly", "pixel-perfect", "details should match", "1:1"                  | everything above plus fonts, sizes, colours, spacing, radii, shadows, assets; mean frame mismatch ≤ 2 %                                                                 | nothing the user did not ask to change                                                        |
+| **mixed**                     | "clone X and add Y", "like theirs but with our pricing tiers"                       | the cloned parts at one of the levels above                                                                                                                             | the additions, which you describe and show but verify only for not breaking the cloned motion |
 
 The user can narrow the target to one section, one widget, one page, or a time range of a video ("the first 3 seconds", "0:12 to 0:15"). Clone exactly that; do not pull in the rest of the page.
 

@@ -24,21 +24,26 @@ Platforms: <iOS, Android, iPad, tablets, foldables, web>
 Visits: on
 
 ## Top tasks
+
 1. <task, and the screen it starts on>
 
 ## Users and context
+
 <one or two lines>
 
 ## Brand
+
 - Color: <hex and where it comes from>
 - Type: <faces and where they are used>
 - Keep: <brand decisions that win over a tell, e.g. "the gradient comes from the app icon">
 - Style: <style name per platform and the date, e.g. "material-you on Android, ios-native on iOS, 2026-11-29", or none>
 
 ## Accepted
+
 - <tell or rule id>: <why it stays, who decided, date>
 
 ## Off limits
+
 - <screen or control>: <why>
 ```
 

@@ -4,33 +4,60 @@ Match what the project already uses. Adding GSAP to a project that animates with
 
 ## Easing equivalents
 
-| Reference | CSS | Framer Motion / motion | GSAP |
-|---|---|---|---|
-| easeOutExpo `cubic-bezier(0.16,1,0.3,1)` | same | `ease: [0.16, 1, 0.3, 1]` | `"expo.out"` |
-| easeOutQuint `cubic-bezier(0.22,1,0.36,1)` | same | `[0.22, 1, 0.36, 1]` | `"quint.out"` |
-| easeOutCubic `cubic-bezier(0.33,1,0.68,1)` | same | `[0.33, 1, 0.68, 1]` or `"easeOut"` | `"power2.out"` |
-| easeInOutCubic `cubic-bezier(0.65,0,0.35,1)` | same | `[0.65, 0, 0.35, 1]` | `"power2.inOut"` |
-| material standard `cubic-bezier(0.4,0,0.2,1)` | same | `[0.4, 0, 0.2, 1]` | `"power1.inOut"` ≈ |
-| easeOutBack `cubic-bezier(0.34,1.56,0.64,1)` | same | `[0.34, 1.56, 0.64, 1]` | `"back.out(1.7)"` |
-| spring, overshoot ~10 %, settles in ~600 ms | `linear(...)` sampled curve, or WAAPI with sampled keyframes | `type: "spring", stiffness: 300, damping: 20` (less damping → more overshoot; lower stiffness → slower) | `"elastic.out(1, 0.5)"` or `gsap` + physics plugin |
-| linear | `linear` | `"linear"` | `"none"` |
+| Reference                                     | CSS                                                          | Framer Motion / motion                                                                                  | GSAP                                               |
+| --------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| easeOutExpo `cubic-bezier(0.16,1,0.3,1)`      | same                                                         | `ease: [0.16, 1, 0.3, 1]`                                                                               | `"expo.out"`                                       |
+| easeOutQuint `cubic-bezier(0.22,1,0.36,1)`    | same                                                         | `[0.22, 1, 0.36, 1]`                                                                                    | `"quint.out"`                                      |
+| easeOutCubic `cubic-bezier(0.33,1,0.68,1)`    | same                                                         | `[0.33, 1, 0.68, 1]` or `"easeOut"`                                                                     | `"power2.out"`                                     |
+| easeInOutCubic `cubic-bezier(0.65,0,0.35,1)`  | same                                                         | `[0.65, 0, 0.35, 1]`                                                                                    | `"power2.inOut"`                                   |
+| material standard `cubic-bezier(0.4,0,0.2,1)` | same                                                         | `[0.4, 0, 0.2, 1]`                                                                                      | `"power1.inOut"` ≈                                 |
+| easeOutBack `cubic-bezier(0.34,1.56,0.64,1)`  | same                                                         | `[0.34, 1.56, 0.64, 1]`                                                                                 | `"back.out(1.7)"`                                  |
+| spring, overshoot ~10 %, settles in ~600 ms   | `linear(...)` sampled curve, or WAAPI with sampled keyframes | `type: "spring", stiffness: 300, damping: 20` (less damping → more overshoot; lower stiffness → slower) | `"elastic.out(1, 0.5)"` or `gsap` + physics plugin |
+| linear                                        | `linear`                                                     | `"linear"`                                                                                              | `"none"`                                           |
 
 Spring tuning from measurements: overshoot ≈ `exp(−π ζ / sqrt(1 − ζ²))` where `ζ = damping / (2·sqrt(stiffness·mass))`. 10 % overshoot → ζ ≈ 0.59; 5 % → 0.69; 20 % → 0.46. Settle time ≈ `4 / (ζ·ω)` with `ω = sqrt(stiffness/mass)`. Start from `mass: 1`, pick ζ from the overshoot, then stiffness from the settle time, then verify with `easing.ts`.
 
 ## Patterns
 
 **Fade-up stagger (CSS)**
+
 ```css
-.item { opacity: 0; transform: translateY(32px); animation: up 700ms cubic-bezier(.16,1,.3,1) forwards; animation-delay: calc(var(--i) * 90ms + 200ms); }
-@keyframes up { to { opacity: 1; transform: none; } }
+.item {
+  opacity: 0;
+  transform: translateY(32px);
+  animation: up 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 90ms + 200ms);
+}
+@keyframes up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 ```
+
 Set `--i` per child (`style="--i: 2"`), or `:nth-child` rules. Keep `forwards` so the end state holds.
 
 **Framer Motion stagger**
+
 ```tsx
-const parent = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.2 } } };
-const child = { hidden: { opacity: 0, y: 32 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } };
-<motion.ul variants={parent} initial="hidden" animate="show">{items.map(i => <motion.li key={i} variants={child} />)}</motion.ul>
+const parent = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.2 } },
+};
+const child = {
+  hidden: { opacity: 0, y: 32 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+<motion.ul variants={parent} initial="hidden" animate="show">
+  {items.map((i) => (
+    <motion.li key={i} variants={child} />
+  ))}
+</motion.ul>;
 ```
 
 **Enter-viewport trigger**: Framer `whileInView` + `viewport={{ once: true, amount: 0.25 }}`; plain JS `IntersectionObserver` with `threshold` set to the fraction visible when the reference starts (read `track.json`: the `y` of the element at the first moving sample over the viewport height). CSS scroll-driven: `animation-timeline: view(); animation-range: entry 0% entry 40%` where supported.

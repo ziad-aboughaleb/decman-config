@@ -2,12 +2,12 @@
 
 A style is a ready-made design system the user picks by name: `style material-you`, `style monochrome`. It sets the tokens and the component rules. It does not set the content, the brand, or the platform. Read this file, then the one style file the user named.
 
-| Style | For | File |
-|---|---|---|
-| `material-you` | Android apps. Material 3: tonal color from the brand, the M3 type and shape scales, real M3 components. | [styles/material-you.md](styles/material-you.md) |
-| `ios-native` | iPhone and iPad apps. Apple's HIG: SF Pro and SF Symbols, semantic colors, inset grouped lists, one tint. | [styles/ios-native.md](styles/ios-native.md) |
-| `monochrome` | Tools people use all day. Black, white, and grays, one accent with a job, dense type, hairlines instead of cards. | [styles/monochrome.md](styles/monochrome.md) |
-| `editorial` | Reading apps and content sites. A serif for headlines, a real type scale, a comfortable measure, almost no chrome. | [styles/editorial.md](styles/editorial.md) |
+| Style          | For                                                                                                                | File                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| `material-you` | Android apps. Material 3: tonal color from the brand, the M3 type and shape scales, real M3 components.            | [styles/material-you.md](styles/material-you.md) |
+| `ios-native`   | iPhone and iPad apps. Apple's HIG: SF Pro and SF Symbols, semantic colors, inset grouped lists, one tint.          | [styles/ios-native.md](styles/ios-native.md)     |
+| `monochrome`   | Tools people use all day. Black, white, and grays, one accent with a job, dense type, hairlines instead of cards.  | [styles/monochrome.md](styles/monochrome.md)     |
+| `editorial`    | Reading apps and content sites. A serif for headlines, a real type scale, a comfortable measure, almost no chrome. | [styles/editorial.md](styles/editorial.md)       |
 
 ## Names
 
