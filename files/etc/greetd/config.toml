@@ -1,15 +1,17 @@
 [terminal]
-vt = 1
+vt = 2
 
 [default_session]
 command = """tuigreet \
   --time \
-  --time-format '%H:%M' \
+  --time-format '%a %d %b %H:%M' \
   --asterisks \
   --asterisks-char '•' \
   --remember \
   --remember-user-session \
-  --greeting 'Welcome back' \
-  --theme 'border=yellow;text=white;prompt=green;time=yellow;action=blue;button=yellow;container=black;input=white' \
-  --cmd start-hyprland"""
+  --width 50 \
+  --window-padding 2 \
+  --prompt-padding 1 \
+  --theme 'border=darkgray;text=white;prompt=gray;time=gray;action=darkgray;button=white;container=black;input=white' \
+  --cmd 'uwsm start hyprland.desktop'"""
 user = "greeter"

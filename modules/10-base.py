@@ -79,9 +79,8 @@ SYSTEMD_USER_UNITS = [
   "wireplumber.service",
 ]
 
-CHANGE_HOOKS = [
-  "limine-update && limine-snapper-sync",
+CHANGE_HOOKS = []
+POST_HOOKS = [
+  "limine-snapper-sync",
 ]
-
-POST_HOOKS = []
 CRITICAL = True  # Base system packages are critical for boot
