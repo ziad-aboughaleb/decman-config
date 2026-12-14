@@ -1,0 +1,168 @@
+config_version = 20
+
+[audio]
+enable_overdrive = true
+
+[brightness]
+sync_all_monitors = true
+
+[location]
+auto_locate = true
+
+[shell]
+corner_radius_scale = 0.5
+password_style = "random"
+polkit_agent = true
+screen_time_enabled = true
+time_format = "{:%-I:%M %p}"
+
+[shell.launcher]
+categories = false
+layout = "simple"
+
+[shell.panel]
+borders = false
+control_center_placement = "floating"
+open_near_click_control_center = true
+session_placement = "floating"
+transparency_mode = "soft"
+wallpaper_placement = "floating"
+wallpaper_position = "center"
+
+[shell.screenshot]
+directory = "/home/ziad/Pictures/screenshots"
+show_cursor = true
+
+[shell.session]
+show_shortcuts = false
+
+[bar.default]
+background_opacity = 0.9
+font_family = "JetBrainsMono Nerd Font"
+icon_color = "primary"
+margin_ends = 0
+padding = 16
+radius = 8
+radius_top_left = 0
+radius_top_right = 0
+thickness = 32
+widget_spacing = 12
+start = ["workspaces"]
+end = [
+  "tray",
+  "bluetooth",
+  "network",
+  "volume",
+  "brightness",
+  "battery",
+  "clipboard",
+]
+
+[widget.clock]
+anchor = true
+format = "{:%a %d %b %-I:%M %p}"
+
+[widget.workspaces.actions]
+scroll_down = "workspace-switch prev"
+scroll_up = "workspace-switch next"
+
+[dock]
+auto_hide = true
+background_opacity = 0.9
+enabled = true
+radius = 8
+reserve_space = false
+
+[notification]
+background_opacity = 0.9
+
+[osd]
+background_opacity = 0.9
+
+[control_center]
+show_shortcut_labels = false
+sidebar = "none"
+sidebar_section = "none"
+
+[control_center.calendar]
+show_events_card = false
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "keyboard_layout"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[lockscreen]
+blurred_desktop = true
+edge_smoothness = 0.0
+
+[idle]
+behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 600.0
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = true
+timeout = 660.0
+
+[idle.behavior.lock-and-suspend]
+action = "lock_and_suspend"
+enabled = false
+timeout = 900.0
+
+[theme]
+builtin = "Gruvbox"
+community_palette = "Monochrome"
+mode = "dark"
+source = "builtin"
+wallpaper_scheme = "m3-content"
+
+[theme.templates]
+enable_community_templates = true
+builtin_ids = ["btop", "gtk3", "gtk4", "ghostty", "hyprland", "qt"]
+community_ids = [
+  "spicetify",
+  "zen-browser",
+  "discord",
+  "zed",
+  "prismlauncher",
+  "obs",
+  "papirus-icons",
+]
+
+[wallpaper]
+directory = "/home/ziad/Pictures/wallpapers"
+edge_smoothness = 0.0
+transition_on_startup = true
+
+[wallpaper.default]
+path = "/home/ziad/Pictures/wallpapers/wallhaven-d8vvlo_2560x1600.png"
+
+[[wallpaper.favorite]]
+builtin_palette = "Gruvbox"
+palette_source = "builtin"
+path = "/home/ziad/Pictures/wallpapers/wallhaven-d8vvlo_2560x1600.png"
+theme_mode = "dark"
+
+[[wallpaper.favorite]]
+builtin_palette = "Ayu"
+palette_source = "builtin"
+path = "/home/ziad/Pictures/wallpapers/wallhaven-xew6xd_2560x1600.png"
+theme_mode = "dark"

@@ -1541,16 +1541,14 @@
               duration: c && c.duration,
               tracks:
                 c &&
-                c.tracks
-                  .slice(0, 60)
-                  .map((tr) => ({
-                    name: tr.name,
-                    type: tr.ValueTypeName,
-                    keys: tr.times.length,
-                    times: Array.from(tr.times.slice(0, 64)).map(r5),
-                    values: Array.from(tr.values.slice(0, 256)).map(r5),
-                    interpolation: tr.getInterpolation && tr.getInterpolation(),
-                  })),
+                c.tracks.slice(0, 60).map((tr) => ({
+                  name: tr.name,
+                  type: tr.ValueTypeName,
+                  keys: tr.times.length,
+                  times: Array.from(tr.times.slice(0, 64)).map(r5),
+                  values: Array.from(tr.values.slice(0, 256)).map(r5),
+                  interpolation: tr.getInterpolation && tr.getInterpolation(),
+                })),
               running: act.isRunning && act.isRunning(),
               time: r5(act.time),
               timeScale: act.timeScale,
