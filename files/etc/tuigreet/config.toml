@@ -1,0 +1,39 @@
+[display]
+show_time = true
+time_format = "%a %d %b %H:%M"
+
+[layout]
+width = 50
+window_padding = 2
+prompt_padding = 1
+
+[remember]
+username = true
+user_session = true
+
+[secret]
+mode = "characters"
+characters = "*"
+
+[keybindings]
+sessions = 3
+background = 4
+power = 12
+
+[background]
+kind = "none"
+
+[session]
+sessions_dirs = ["/usr/share/wayland-sessions"]
+
+[theme]
+border = "darkgray"
+text = "white"
+time = "gray"
+container = "black"
+title = "white"
+greet = "gray"
+prompt = "gray"
+input = "white"
+action = "darkgray"
+button = "white"
