@@ -1,10 +1,1 @@
-{
-  "id": "bayer-dither",
-  "name": "Bayer dither",
-  "family": "dither",
-  "look": "A soft glow drawn in crisp square pixels with an ordered dither, in two or three page colours.",
-  "bestOn": ["hero", "card", "band", "footer"],
-  "motion": "slow",
-  "cost": "low",
-  "palettes": ["light", "dark", "colour"]
-}
+/home/ziad/decman-config/home/.omp/agent/skills/taste-skill/assets/effects/bayer-dither/meta.json

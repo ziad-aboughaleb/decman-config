@@ -1,5 +1,1 @@
-interface:
-  display_name: "Ask Matt"
-  short_description: "Find the right skill or workflow"
-policy:
-  allow_implicit_invocation: false
+/home/ziad/decman-config/home/.omp/agent/skills/ask-matt/agents/openai.yaml

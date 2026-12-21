@@ -1,5 +1,1 @@
-interface:
-  display_name: "Triage"
-  short_description: "Move issues through triage roles"
-policy:
-  allow_implicit_invocation: false
+/home/ziad/decman-config/home/.omp/agent/skills/triage/agents/openai.yaml

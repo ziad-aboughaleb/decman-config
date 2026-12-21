@@ -1,5 +1,1 @@
-interface:
-  display_name: "Claude Handoff"
-  short_description: "Hand off to a background agent"
-policy:
-  allow_implicit_invocation: false
+/home/ziad/decman-config/home/.omp/agent/skills/claude-handoff/agents/openai.yaml

@@ -1,5 +1,1 @@
-Invoke `slides` skill to create persuasive HTML slides using design tokens, Chart.js, and the slide knowledge database.
-
-## Task
-
-<task>$ARGUMENTS</task>
+/home/ziad/decman-config/home/.omp/agent/skills/slides/references/create.md

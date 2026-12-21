@@ -1,5 +1,1 @@
-interface:
-  display_name: "Wayfinder"
-  short_description: "Map a large effort as decision tickets"
-policy:
-  allow_implicit_invocation: false
+/home/ziad/decman-config/home/.omp/agent/skills/wayfinder/agents/openai.yaml

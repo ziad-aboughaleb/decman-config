@@ -1,5 +1,1 @@
-interface:
-  display_name: "Writing Beats"
-  short_description: "Assemble raw material into beats"
-policy:
-  allow_implicit_invocation: false
+/home/ziad/decman-config/home/.omp/agent/skills/writing-beats/agents/openai.yaml

@@ -1,3 +1,1 @@
-interface:
-  display_name: "PR"
-  short_description: "Write a PR body that's fast to review"
+/home/ziad/decman-config/home/.omp/agent/skills/pr/agents/openai.yaml
