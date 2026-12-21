@@ -56,8 +56,8 @@ sudo ./source.py --dry-run
 This repo uses a **module system** (`modules/*.py`, loaded in lexical order). Each module declares:
 
 - `PACKAGES` — native packages; prefix `aur:` for AUR
-- `SYSTEMD_UNITS` — system services to enable
-- `SYSTEMD_USER_UNITS` — user services (enabled for `SUDO_USER`)
+- `SYSTEM_UNITS` — system services to enable
+- `USER_UNITS` — user services (enabled for `SUDO_USER`)
 - `CHANGE_HOOKS` — shell commands run on any file change
 - `POST_HOOKS` — shell commands run after package updates
 

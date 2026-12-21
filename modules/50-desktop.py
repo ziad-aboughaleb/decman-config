@@ -31,11 +31,11 @@ PACKAGES = [
   "ttf-liberation",
 ]
 
-SYSTEMD_UNITS = [
+SYSTEM_UNITS = [
   "greetd.service",
 ]
 
-SYSTEMD_USER_UNITS = []
-CHANGE_HOOKS = []
+USER_UNITS = []
+CHANGE_HOOKS = {}
 POST_HOOKS = []
 CRITICAL = False

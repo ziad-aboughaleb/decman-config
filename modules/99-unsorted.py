@@ -1,18 +1,13 @@
-"""Unsorted: packages captured via 'decman --params save'.
+"""Auto-generated drift items from `trued save`."""
 
-This module is auto-populated by the 'save' workflow. Do not edit manually
-unless you want to reorganize captured packages into other modules.
-"""
+PACKAGES: list[str] = []
 
-PACKAGES = [
-  # Native packages added via save
-  # "package-name",
-  # AUR packages added via save
-  # "aur:package-name",
+SYSTEM_UNITS: list[str] = [
+  "NetworkManager-dispatcher.service",
+  "NetworkManager-wait-online.service",
+  "autovt@tty1.service",
+  "getty@.service",
+  "sshd.service",
 ]
 
-SYSTEMD_UNITS = []
-SYSTEMD_USER_UNITS = []
-CHANGE_HOOKS = []
-POST_HOOKS = []
-CRITICAL = False
+USER_UNITS: list[str] = []

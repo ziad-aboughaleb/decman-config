@@ -60,7 +60,7 @@ PACKAGES = [
   "zram-generator",
 ]
 
-SYSTEMD_UNITS = [
+SYSTEM_UNITS = [
   "NetworkManager.service",
   "bluetooth.service",
   "cachyos-rate-mirrors.timer",
@@ -73,13 +73,13 @@ SYSTEMD_UNITS = [
   "ufw.service",
 ]
 
-SYSTEMD_USER_UNITS = [
+USER_UNITS = [
   "pipewire-pulse.socket",
   "pipewire.socket",
   "wireplumber.service",
 ]
 
-CHANGE_HOOKS = []
+CHANGE_HOOKS = {}
 POST_HOOKS = [
   "limine-snapper-sync",
 ]

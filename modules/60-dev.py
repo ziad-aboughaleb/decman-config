@@ -27,8 +27,8 @@ PACKAGES = [
   "taplo-cli",
 ]
 
-SYSTEMD_UNITS = []
-SYSTEMD_USER_UNITS = []
-CHANGE_HOOKS = []
+SYSTEM_UNITS = []
+USER_UNITS = []
+CHANGE_HOOKS = {}
 POST_HOOKS = []
 CRITICAL = False

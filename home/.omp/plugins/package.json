@@ -2,7 +2,8 @@
   "name": "omp-plugins",
   "private": true,
   "dependencies": {
-    "pi-freeflow": "https://github.com/trefeon/pi-freeflow/releases/latest/download/pi-freeflow.tgz",
-    "graphify-pi": "latest"
+    "graphify-pi": "latest",
+    "ohmypi-gortex": "github:gortexhq/ohmypi",
+    "pi-freeflow": "https://github.com/trefeon/pi-freeflow/releases/latest/download/pi-freeflow.tgz"
   }
 }

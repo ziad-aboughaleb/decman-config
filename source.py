@@ -178,8 +178,8 @@ def main() -> None:
         target = STATE.aur_pkgs if pkg.startswith("aur:") else STATE.pkgs
         target.add(pkg.removeprefix("aur:"))
 
-      STATE.units.update(mod.get("SYSTEMD_UNITS", ()))
-      STATE.user_units.update(mod.get("SYSTEMD_USER_UNITS", ()))
+      STATE.units.update(mod.get("SYSTEM_UNITS", ()))
+      STATE.user_units.update(mod.get("USER_UNITS", ()))
       change_hooks.update(dict.fromkeys(mod.get("CHANGE_HOOKS", ())))
       post_hooks.update(dict.fromkeys(mod.get("POST_HOOKS", ())))
 

@@ -41,8 +41,8 @@
   "WINDOW_BOUNDS": {
     "x": 16,
     "y": 10,
-    "width": 1272,
-    "height": 1552
+    "width": 2560,
+    "height": 1600
   },
   "enableHardwareAcceleration": false,
   "DESKTOP_PERF_KEEP_RENDERER_LOG_FILE_OPEN": true
