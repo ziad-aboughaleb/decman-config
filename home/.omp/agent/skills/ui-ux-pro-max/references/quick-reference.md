@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/ui-ux-pro-max/references/quick-reference.md

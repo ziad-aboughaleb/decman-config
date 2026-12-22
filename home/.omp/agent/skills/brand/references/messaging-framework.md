@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/brand/references/messaging-framework.md

@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/ui-styling/scripts/shadcn_add.py

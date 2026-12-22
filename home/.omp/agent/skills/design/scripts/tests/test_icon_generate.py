@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/design/scripts/tests/test_icon_generate.py

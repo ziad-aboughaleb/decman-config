@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/brand/scripts/validate-asset.cjs

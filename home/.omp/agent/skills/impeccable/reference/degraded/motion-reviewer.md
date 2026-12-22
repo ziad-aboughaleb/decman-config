@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/impeccable/reference/degraded/motion-reviewer.md

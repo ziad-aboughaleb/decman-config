@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py

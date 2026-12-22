@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py

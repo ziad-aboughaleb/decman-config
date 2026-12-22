@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py

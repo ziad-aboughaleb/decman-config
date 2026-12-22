@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/banner-design/references/banner-sizes-and-styles.md

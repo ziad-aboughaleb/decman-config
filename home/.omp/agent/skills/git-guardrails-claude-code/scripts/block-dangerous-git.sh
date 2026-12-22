@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/git-guardrails-claude-code/scripts/block-dangerous-git.sh

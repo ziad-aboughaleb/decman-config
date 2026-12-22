@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/triage/OUT-OF-SCOPE.md

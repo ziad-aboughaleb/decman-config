@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/grill-me/SKILL.md

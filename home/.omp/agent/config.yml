@@ -1,10 +1,12 @@
+personality: none
+
 modelRoles:
-  default: freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:xhigh
-  plan: freeflow/ovh-free/Qwen3.5-397B-A17B:high
+  default: antigravity-cli/gemini-4-hydrogen:high
+  plan: "@default"
   slow: github-copilot/gpt-6-luna-1m:max
+  task: freeflow/deepseek-v4.1-flash-free:high
   smol: freeflow/ovh-free/Qwen3.8-27B:medium
   vision: freeflow/nemotron-3.5-super-vl-free
-  task: freeflow/deepseek-v4.1-flash-free:high
   commit: "@smol"
   tiny: "@smol"
 
@@ -19,6 +21,7 @@ secrets:
 
 task:
   agentPrewalkAuto: false
+  maxConcurrency: 2
 
 mcp:
   shared: true
@@ -26,54 +29,35 @@ mcp:
 
 retry:
   modelFallback: true
-  maxRetries: 4
+  maxRetries: 3
   fallbackRevertPolicy: cooldown-expiry
   fallbackChains:
     default:
+      - antigravity-cli/gemini-4-hydrogen:high
       - freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:xhigh
       - freeflow/deepseek-v4.1-flash-free:max
       - freeflow/ovh-free/Qwen3.5-397B-A17B:high
-      - freeflow/cline/nemotron-3.5-super-vl
-      - freeflow/nemotron-3.5-super-vl-free
-      - freeflow/ovh-free/gpt-oss-120b:high
-    plan:
-      - freeflow/ovh-free/Qwen3.5-397B-A17B:high
-      - freeflow/deepseek-v4.1-flash-free:max
-      - freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:xhigh
-      - freeflow/cline/nemotron-3.5-super-vl
-      - freeflow/ovh-free/gpt-oss-120b:high
-    task:
-      - freeflow/deepseek-v4.1-flash-free:high
-      - freeflow/ovh-free/Qwen3.5-397B-A17B:high
-      - freeflow/cline/nemotron-3.5-super-vl
-      - freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:high
-      - freeflow/ovh-free/gpt-oss-120b:high
+
     slow:
       - github-copilot/gpt-6-luna-1m:max
       - github-copilot/gpt-5.6-luna-free-auto-1m:max
-      - freeflow/deepseek-v4.1-flash-free:max
+      - antigravity-cli/gemini-4-hydrogen:high
       - freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:xhigh
-      - freeflow/ovh-free/Qwen3.5-397B-A17B:high
-      - freeflow/cline/nemotron-3.5-super-vl
-      - freeflow/ovh-free/gpt-oss-120b:high
+      - freeflow/deepseek-v4.1-flash-free:max
+
+    task:
+      - freeflow/deepseek-v4.1-flash-free:high
+      - freeflow/ovh-free/Qwen3.8-27B:medium
+      - google/gemini-2.5-flash-lite
+
     smol:
       - freeflow/ovh-free/Qwen3.8-27B:medium
-      - freeflow/flint-40b-free:low
       - freeflow/mimo-v2.6-flash-free:low
-      - freeflow/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free:low
-      - freeflow/ovh-free/Qwen3.6-27B:low
-      - freeflow/hy4-flash-free
-      - freeflow/nemotron-3.5-lightning-free:low
-      - freeflow/ovh-free/gpt-oss-20b:low
-      - freeflow/ovh-free/Qwen3.5-9B:low
-      - freeflow/iceman-free:low
-      - freeflow/dots-studio/dots-3-note-preview:free:low
-      - freeflow/big-pickle
-      - freeflow/openrouter/free
+      - google/gemini-2.5-flash-lite
+
     vision:
       - freeflow/nemotron-3.5-super-vl-free
-      - freeflow/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free:high
-      - freeflow/cline/nemotron-3.5-super-vl
+      - google/gemini-2.5-flash-lite
 
 setupVersion: 3
 

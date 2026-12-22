@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/design-system/scripts/tests/test_html_token_validator.py

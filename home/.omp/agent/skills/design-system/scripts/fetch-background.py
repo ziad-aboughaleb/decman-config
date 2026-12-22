@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/design-system/scripts/fetch-background.py

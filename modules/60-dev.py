@@ -2,8 +2,9 @@
 
 PACKAGES = [
   # cli utilities
-  "aur:graphify-bin",
   "aur:oh-my-pi-bin",
+  "aur:gortex-bin",
+  "antigravity-cli",
   "btop",
   "eza",
   "fastfetch",

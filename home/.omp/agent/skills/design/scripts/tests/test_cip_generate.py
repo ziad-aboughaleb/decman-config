@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/design/scripts/tests/test_cip_generate.py

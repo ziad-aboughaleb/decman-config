@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/setup-matt-pocock-skills/triage-labels.md

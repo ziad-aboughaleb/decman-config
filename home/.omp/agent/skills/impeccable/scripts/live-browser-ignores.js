@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/impeccable/scripts/live-browser-ignores.js

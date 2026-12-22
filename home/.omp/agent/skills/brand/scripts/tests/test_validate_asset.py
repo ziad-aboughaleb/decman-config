@@ -1,1 +1,0 @@
-/home/ziad/decman-config/home/.omp/agent/skills/brand/scripts/tests/test_validate_asset.py
