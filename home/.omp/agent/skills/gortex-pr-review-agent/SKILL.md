@@ -2,6 +2,7 @@
 name: gortex-pr-review-agent
 description: "Coding-agent review verdict via the gortex review verb."
 ---
+
 # Review a Change as a Sub-Agent
 
 ## MCP-capable harness

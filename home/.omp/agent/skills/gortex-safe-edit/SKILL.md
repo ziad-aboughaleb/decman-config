@@ -2,6 +2,7 @@
 name: gortex-safe-edit
 description: "Preview an edit's blast radius on the shadow graph before writing."
 ---
+
 # Make a Safe Edit with Gortex
 
 1. Localize with `explore` and inspect `read({operation: "editing_context", target: {file: "<path>"}})`.

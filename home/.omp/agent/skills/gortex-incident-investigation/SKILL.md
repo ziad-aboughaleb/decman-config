@@ -2,6 +2,7 @@
 name: gortex-incident-investigation
 description: "Walk a production symptom back to its root cause."
 ---
+
 # Investigate an Incident with Gortex
 
 1. Paste the exact symptom into `explore({operation: "task", task: "<alert, error, and time window>"})`.

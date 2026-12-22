@@ -2,6 +2,7 @@
 name: gortex-fix-all
 description: "Clear LSP diagnostics — one error, a file, or source.fixAll."
 ---
+
 # Fix Diagnostics with Gortex
 
 1. Read diagnostics using `change({operation: "diagnostics", source: {file: "<path>"}})`.

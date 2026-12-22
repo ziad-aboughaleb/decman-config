@@ -2,6 +2,7 @@
 name: gortex-explore
 description: "Understand how code works or trace an execution flow."
 ---
+
 # Explore a Codebase with Gortex
 
 1. Call `explore({operation: "task", task: "<question>"})`.

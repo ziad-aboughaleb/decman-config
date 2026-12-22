@@ -2,6 +2,7 @@
 name: gortex-debug
 description: "Debug a bug, trace an error, or find why something fails."
 ---
+
 # Debug with Gortex
 
 1. Localize the exact symptom with `explore({operation: "task", task: "<error and observed behavior>"})`.

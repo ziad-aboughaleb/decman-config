@@ -3,6 +3,7 @@
   "private": true,
   "dependencies": {
     "ohmypi-gortex": "github:gortexhq/ohmypi",
+    "omp-antigravity-acp-provider": "npm:omp-antigravity-acp-provider@0.4.5",
     "pi-freeflow": "https://github.com/trefeon/pi-freeflow/releases/latest/download/pi-freeflow.tgz"
   }
 }

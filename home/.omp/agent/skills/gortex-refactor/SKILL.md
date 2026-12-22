@@ -2,6 +2,7 @@
 name: gortex-refactor
 description: "Rename, extract, split, or restructure code safely."
 ---
+
 # Refactor with Gortex
 
 1. Call `explore({operation: "task", task: "<refactor goal>"})` and resolve every target with `search`.

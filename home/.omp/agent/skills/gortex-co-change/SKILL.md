@@ -2,6 +2,7 @@
 name: gortex-co-change
 description: "Find what changes together and hidden coupling."
 ---
+
 # Analyze Co-Change with Gortex
 
 1. Resolve the anchor with `search({operation: "symbols", query: "<name>"})`.

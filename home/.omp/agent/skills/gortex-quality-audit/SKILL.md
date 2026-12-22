@@ -2,6 +2,7 @@
 name: gortex-quality-audit
 description: "Repo-scale quality scan — dead code, hotspots, clones."
 ---
+
 # Audit Repository Quality with Gortex
 
 1. Establish scope with `workspace({operation: "info"})` and `explore({operation: "outline"})`.

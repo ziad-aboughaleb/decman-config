@@ -2,6 +2,7 @@
 name: gortex-rename
 description: "Rename a symbol and update every reference atomically."
 ---
+
 # Rename a Symbol with Gortex
 
 1. Resolve exactly one symbol with `search({operation: "symbols", query: "<old name>"})`.

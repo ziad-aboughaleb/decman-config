@@ -1,5 +1,5 @@
 modelRoles:
-  default: antigravity-cli/gemini-4-hydrogen:high
+  default: antigravity-acp-provider/gemini-4-hydrogen:high
   plan: "@default"
   slow: github-copilot/gpt-6-luna-1m:max
   task: freeflow/deepseek-v4.1-flash-free:high
@@ -16,7 +16,7 @@ advisor:
   enabled: false
 
 secrets:
-  enabled: true
+  enabled: on
 
 task:
   agentPrewalkAuto: false
@@ -32,7 +32,7 @@ retry:
   fallbackRevertPolicy: cooldown-expiry
   fallbackChains:
     default:
-      - antigravity-cli/gemini-4-hydrogen:high
+      - antigravity-acp-provider/gemini-4-hydrogen:high
       - freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:xhigh
       - freeflow/deepseek-v4.1-flash-free:max
       - freeflow/ovh-free/Qwen3.5-397B-A17B:high
@@ -40,7 +40,7 @@ retry:
     slow:
       - github-copilot/gpt-6-luna-1m:max
       - github-copilot/gpt-5.6-luna-free-auto-1m:max
-      - antigravity-cli/gemini-4-hydrogen:high
+      - antigravity-acp-provider/gemini-4-hydrogen:high
       - freeflow/nvidia/nemotron-3-ultra-550b-a55b:free:xhigh
       - freeflow/deepseek-v4.1-flash-free:max
 

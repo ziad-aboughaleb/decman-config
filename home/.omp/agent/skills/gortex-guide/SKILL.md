@@ -2,6 +2,7 @@
 name: gortex-guide
 description: "Gortex reference: available tools, graph schema, and workflow."
 ---
+
 # Gortex Guide
 
 Use this sequence for codebase work:

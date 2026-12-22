@@ -2,6 +2,7 @@
 name: gortex-architecture-review
 description: "Graph-grounded architectural read of a repo."
 ---
+
 # Review Architecture with Gortex
 
 1. Build the map with `explore({operation: "outline"})` and `analyze` kinds `architecture` and `communities`.
