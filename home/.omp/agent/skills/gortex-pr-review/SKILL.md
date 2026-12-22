@@ -2,6 +2,7 @@
 name: gortex-pr-review
 description: "Graph-grounded review of a pending change or PR."
 ---
+
 # Review a Change with Gortex
 
 1. Project the working tree with `change({operation: "detect", source: {scope: "unstaged"}})`; use `staged` or `compare` only when that is the requested review scope.

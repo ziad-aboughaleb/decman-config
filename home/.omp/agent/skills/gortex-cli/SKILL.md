@@ -2,6 +2,7 @@
 name: gortex-cli
 description: "Bash-only mirror of Gortex MCP tools for harnesses without MCP support."
 ---
+
 # Gortex from a Bash-Only Harness
 
 Use this skill only in a harness that has no MCP transport by design. If a Gortex MCP server is configured but its callable tools are missing, report an integration failure; do not use this skill as a fallback.

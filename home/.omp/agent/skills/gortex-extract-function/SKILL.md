@@ -2,6 +2,7 @@
 name: gortex-extract-function
 description: "Extract code into a function or method via LSP refactor."
 ---
+
 # Extract a Function with Gortex
 
 1. Inspect the file with `read({operation: "editing_context", target: {file: "<path>"}})`.

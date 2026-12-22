@@ -15,24 +15,23 @@
 /* Material You addon */
 @import url("https://capnkitten.github.io/BetterDiscord/Themes/Material-Discord/css/addons/material-you/source.css");
 
-
-
-
 /* MATERIAL YOU DARK THEME SETTINGS */
 .theme-dark {
-    --saturation-modifier: 0.31;
-    --lightness-modifier: 0.225;
-    --text-lightness-modifier: 1.0;
+  --saturation-modifier: 0.31;
+  --lightness-modifier: 0.225;
+  --text-lightness-modifier: 1;
 }
 
 /* MATERIAL YOU LIGHT THEME SETTINGS */
 .theme-light {
-    --saturation-modifier: 0.74;
-    --lightness-modifier: 2.125;
-    --text-lightness-modifier: 1.0;
+  --saturation-modifier: 0.74;
+  --lightness-modifier: 2.125;
+  --text-lightness-modifier: 1;
 }
 
-:root, .theme-dark, .theme-light {
+:root,
+.theme-dark,
+.theme-light {
   /* See options at https://github.com/CapnKitten/Material-Discord */
   /* Accent */
   --accent-hue: 61;
@@ -55,8 +54,14 @@
   --message-color: #3c3836;
   --message-color-hover: hsl(
     var(--accent-hue),
-    calc(var(--accent-saturation) * var(--saturation-modifier) * var(--saturation-factor)),
-    calc(var(--accent-lightness) * var(--lightness-modifier) * var(--ui-darkness-modifier) * 4)
+    calc(
+      var(--accent-saturation) * var(--saturation-modifier) *
+        var(--saturation-factor)
+    ),
+    calc(
+      var(--accent-lightness) * var(--lightness-modifier) *
+        var(--ui-darkness-modifier) * 4
+    )
   ) !important;
   --message-color-alt: #282828;
   --attachment-color: #282828;
@@ -87,10 +92,16 @@
 
   /* Ensure channels-default is different from the active one - works in dark mode / light mode is another story... */
   --text-tertiary: hsl(
-        var(--accent-hue),
-        calc(var(--accent-saturation) * var(--saturation-modifier) * 0.78 * var(--saturation-factor)),
-        calc(var(--accent-lightness) * var(--lightness-modifier) * var(--ui-darkness-modifier) * var(--text-lightness-modifier) * 3.0)
-    ) !important;
+    var(--accent-hue),
+    calc(
+      var(--accent-saturation) * var(--saturation-modifier) * 0.78 *
+        var(--saturation-factor)
+    ),
+    calc(
+      var(--accent-lightness) * var(--lightness-modifier) *
+        var(--ui-darkness-modifier) * var(--text-lightness-modifier) * 3
+    )
+  ) !important;
 }
 
 /* Chat code blocks: Material uses --attachment-color (on_primary) as the code
@@ -107,20 +118,76 @@ body {
   --text-code-link: color-mix(in srgb, #b8bb26 75%, #fbf1c7) !important;
   --text-code-bullet: color-mix(in srgb, #b8bb26 75%, #fbf1c7) !important;
   --text-code-title: color-mix(in srgb, #fabd2f 75%, #fbf1c7) !important;
-  --text-code-type: color-mix(in srgb, hsl(267deg, 83%, 75%) 36%, #fbf1c7) !important;
-  --text-code-string: color-mix(in srgb, hsl(105deg, 48%, 67%) 36%, #fbf1c7) !important;
-  --text-code-regexp: color-mix(in srgb, hsl(105deg, 48%, 67%) 36%, #fbf1c7) !important;
-  --text-code-addition: color-mix(in srgb, hsl(105deg, 48%, 67%) 36%, #fbf1c7) !important;
-  --text-code-number: color-mix(in srgb, hsl(40deg, 70%, 73%) 36%, #fbf1c7) !important;
-  --text-code-builtin: color-mix(in srgb, hsl(40deg, 70%, 73%) 36%, #fbf1c7) !important;
-  --text-code-decorator: color-mix(in srgb, hsl(40deg, 70%, 73%) 36%, #fbf1c7) !important;
-  --text-code-attribute: color-mix(in srgb, hsl(199deg, 66%, 64%) 36%, #fbf1c7) !important;
-  --text-code-property: color-mix(in srgb, hsl(199deg, 66%, 64%) 36%, #fbf1c7) !important;
-  --text-code-namespace: color-mix(in srgb, hsl(199deg, 66%, 64%) 36%, #fbf1c7) !important;
-  --text-code-tag: color-mix(in srgb, hsl(351deg, 74%, 68%) 36%, #fbf1c7) !important;
-  --text-code-error: color-mix(in srgb, hsl(351deg, 74%, 68%) 36%, #fbf1c7) !important;
-  --text-code-deletion: color-mix(in srgb, hsl(351deg, 74%, 68%) 36%, #fbf1c7) !important;
-  --text-code-escape: color-mix(in srgb, hsl(267deg, 83%, 75%) 36%, #fbf1c7) !important;
+  --text-code-type: color-mix(
+    in srgb,
+    hsl(267deg, 83%, 75%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-string: color-mix(
+    in srgb,
+    hsl(105deg, 48%, 67%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-regexp: color-mix(
+    in srgb,
+    hsl(105deg, 48%, 67%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-addition: color-mix(
+    in srgb,
+    hsl(105deg, 48%, 67%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-number: color-mix(
+    in srgb,
+    hsl(40deg, 70%, 73%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-builtin: color-mix(
+    in srgb,
+    hsl(40deg, 70%, 73%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-decorator: color-mix(
+    in srgb,
+    hsl(40deg, 70%, 73%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-attribute: color-mix(
+    in srgb,
+    hsl(199deg, 66%, 64%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-property: color-mix(
+    in srgb,
+    hsl(199deg, 66%, 64%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-namespace: color-mix(
+    in srgb,
+    hsl(199deg, 66%, 64%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-tag: color-mix(
+    in srgb,
+    hsl(351deg, 74%, 68%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-error: color-mix(
+    in srgb,
+    hsl(351deg, 74%, 68%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-deletion: color-mix(
+    in srgb,
+    hsl(351deg, 74%, 68%) 36%,
+    #fbf1c7
+  ) !important;
+  --text-code-escape: color-mix(
+    in srgb,
+    hsl(267deg, 83%, 75%) 36%,
+    #fbf1c7
+  ) !important;
 }
 
 [class*="codeBlockLang"] {

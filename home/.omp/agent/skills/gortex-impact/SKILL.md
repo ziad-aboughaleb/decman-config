@@ -2,6 +2,7 @@
 name: gortex-impact
 description: "Assess what breaks if you change X before editing it."
 ---
+
 # Assess Change Impact with Gortex
 
 1. Resolve the target with `search({operation: "symbols", query: "<name>"})`.

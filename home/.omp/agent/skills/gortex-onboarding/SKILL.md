@@ -2,6 +2,7 @@
 name: gortex-onboarding
 description: "Structured tour of an unfamiliar repo."
 ---
+
 # Onboard to a Repository with Gortex
 
 1. Call `explore({operation: "outline"})`, then `explore({operation: "task", task: "explain the repository's main responsibilities and entry points"})`.

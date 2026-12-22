@@ -2,6 +2,7 @@
 name: gortex-dataflow-trace
 description: "Trace where a value flows through the code."
 ---
+
 # Trace Data Flow with Gortex
 
 1. Call `explore({operation: "task", task: "trace <value> from <source> to <sink>"})`.
