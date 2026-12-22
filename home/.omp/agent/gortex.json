@@ -1,0 +1,4 @@
+{
+  "enforce": false,
+  "hook_mode": "enrich"
+}

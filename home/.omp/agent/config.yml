@@ -1,5 +1,3 @@
-personality: none
-
 modelRoles:
   default: antigravity-cli/gemini-4-hydrogen:high
   plan: "@default"
@@ -12,6 +10,7 @@ modelRoles:
 
 defaultThinkingLevel: high
 hideThinkingBlock: true
+personality: none
 
 advisor:
   enabled: false
