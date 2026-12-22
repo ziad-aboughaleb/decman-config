@@ -36,5 +36,11 @@ SYSTEM_UNITS = [
 ]
 
 USER_UNITS = []
-CHANGE_HOOKS = {}
+
+CHANGE_HOOKS = {
+  "/usr/share/fonts/": ["fc-cache -f"],
+  "/usr/share/icons/": ["gtk-update-icon-cache -f /usr/share/icons"],
+  "/usr/share/applications/": ["update-desktop-database -q"],
+  "/etc/greetd/": ["systemctl daemon-reload"],
+}
 POST_HOOKS = []

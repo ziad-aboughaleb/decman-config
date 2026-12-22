@@ -87,7 +87,14 @@ USER_UNITS = [
   "wireplumber.service",
 ]
 
-CHANGE_HOOKS = {}
+CHANGE_HOOKS = {
+  "/etc/mkinitcpio.conf": ["mkinitcpio -P"],
+  "/etc/mkinitcpio.d/": ["mkinitcpio -P"],
+  "/boot/limine.conf": ["limine-install"],
+  "/etc/snapper/configs/root": ["snapper-pacman-grub"],
+  "/etc/systemd/system.conf": ["systemctl daemon-reload"],
+  "/etc/dbus-1/system.d/": ["systemctl daemon-reload"],
+}
 POST_HOOKS = [
   "limine-snapper-sync",
 ]
