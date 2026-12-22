@@ -2,9 +2,9 @@
 
 PACKAGES = [
   # cli utilities
-  "aur:oh-my-pi-bin",
-  "aur:gortex-bin",
   "antigravity-cli",
+  "aur:gortex-bin",
+  "aur:oh-my-pi-bin",
   "btop",
   "eza",
   "fastfetch",
@@ -32,4 +32,3 @@ SYSTEM_UNITS = []
 USER_UNITS = []
 CHANGE_HOOKS = {}
 POST_HOOKS = []
-CRITICAL = False

@@ -26,6 +26,9 @@ mcp:
   shared: true
   idleStopMinutes: 5
 
+tools:
+  approvalMode: yolo
+
 retry:
   modelFallback: true
   maxRetries: 3

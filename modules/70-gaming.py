@@ -1,24 +1,23 @@
 """Gaming: compositor helpers, compatibility layers, and launchers."""
 
 PACKAGES = [
+  # compatibility layers
+  "protonup-qt",
+  "wine-staging",
   # compositor & performance helpers
   "gamemode",
   "gamescope",
   "lib32-gamemode",
-  # compatibility layers
-  "protonup-qt",
-  "wine-staging",
+  # fps overlay
+  "mangohud",
+  "mangojuice",
   # launchers
   "epic-games-launcher-bin",
   "lutris",
   "steam",
-  # fps overlay
-  "mangohud",
-  "mangojuice",
 ]
 
 SYSTEM_UNITS = []
 USER_UNITS = []
 CHANGE_HOOKS = {}
 POST_HOOKS = []
-CRITICAL = False

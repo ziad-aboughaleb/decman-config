@@ -7,7 +7,9 @@ Everything here is machine-independent. Hardware-conditional packages live in
 PACKAGES = [
   # aur / meta & package management
   "aur:decman",
+  "aur:trued",
   "devtools",
+  "pacman-contrib",
   # bootloader, filesystems & snapshots
   "btrfs-progs",
   "dosfstools",
@@ -35,6 +37,7 @@ PACKAGES = [
   "glibc",
   "lvm2",
   "mdadm",
+  "openbsd-netcat",
   "polkit",
   "python",
   "systemd",
@@ -61,15 +64,20 @@ PACKAGES = [
 ]
 
 SYSTEM_UNITS = [
+  "NetworkManager-dispatcher.service",
+  "NetworkManager-wait-online.service",
   "NetworkManager.service",
+  "autovt@tty1.service",
   "bluetooth.service",
   "cachyos-rate-mirrors.timer",
   "fstrim.timer",
-  "getty@tty1.service",
+  "getty@.service",
+  "limine-snapper-sync.service",
   "snapper-cleanup.timer",
   "snapper-timeline.timer",
+  "sshd.service",
   "systemd-timesyncd.service",
-  "limine-snapper-sync.service",
+  "tlp.service",
   "ufw.service",
 ]
 
@@ -83,4 +91,3 @@ CHANGE_HOOKS = {}
 POST_HOOKS = [
   "limine-snapper-sync",
 ]
-CRITICAL = True  # Base system packages are critical for boot

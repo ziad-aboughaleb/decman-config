@@ -1,13 +1,5 @@
-"""Auto-generated drift items from `trued save`."""
+"""Auto-generated drift items from `trued save` — empty after sorting."""
 
 PACKAGES: list[str] = []
-
-SYSTEM_UNITS: list[str] = [
-  "NetworkManager-dispatcher.service",
-  "NetworkManager-wait-online.service",
-  "autovt@tty1.service",
-  "getty@.service",
-  "sshd.service",
-]
-
+SYSTEM_UNITS: list[str] = []
 USER_UNITS: list[str] = []
