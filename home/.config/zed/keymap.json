@@ -38,7 +38,9 @@
     "context": "Workspace",
     "bindings": {
       "ctrl-alt-b": "workspace::ToggleLeftDock",
-      "ctrl-b": "workspace::ToggleRightDock"
+      "ctrl-b": "workspace::ToggleRightDock",
+      "alt-t": "task::Spawn",
+      "alt-r": ["task::Rerun", { "reevaluate_context": true }]
     }
   }
 ]
