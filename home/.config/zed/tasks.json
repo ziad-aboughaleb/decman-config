@@ -10,7 +10,7 @@
   },
   {
     "label": "Run Python",
-    "command": "python3 $ZED_FILE",
+    "command": "python3 \"$ZED_FILE\"",
     "cwd": "$ZED_WORKTREE_ROOT",
     "use_new_terminal": false,
     "reveal": "always",

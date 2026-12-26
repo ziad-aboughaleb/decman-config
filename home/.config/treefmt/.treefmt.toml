@@ -36,10 +36,23 @@ command = "tex-fmt"
 options = ["--tabsize", "2"]
 includes = ["*.tex", "*.sty", "*.cls"]
 
+[formatter.clang-tidy]
+command = "clang-tidy"
+options = [
+  "--fix",
+  "--quiet",
+  "--checks=-*,readability-*,modernize-*,bugprone-*",
+  "--",
+  "-std=c++20",
+]
+includes = ["*.c", "*.h", "*.cpp", "*.hpp", "*.cc", "*.hh", "*.cxx", "*.hxx"]
+priority = 1
+
 [formatter.clang-format]
 command = "clang-format"
 options = ["-i", "--style={BasedOnStyle: LLVM, IndentWidth: 2, UseTab: Never}"]
 includes = ["*.c", "*.h", "*.cpp", "*.hpp", "*.cc", "*.hh", "*.cxx", "*.hxx"]
+priority = 2
 
 [formatter.ruff-check]
 command = "ruff"
